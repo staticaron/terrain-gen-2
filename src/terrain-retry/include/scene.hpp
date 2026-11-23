@@ -4,7 +4,7 @@
 #include <GLFW/glfw3.h>
 
 #include "rendering/compute-shader.hpp"
-#include "rendering/shader-storage-buffer.hpp"
+#include "rendering/texture.hpp"
 
 namespace TR
 {
@@ -24,7 +24,7 @@ namespace TR
 	private:
 		GLFWwindow* mWindow;
 
-		ComputeShader mComputeShader;
-		ShaderStorageBuffer mShaderStorageBuffer;
+		ComputeShader mComputeShader{};
+		Texture mTexture{};
 	};
 }

@@ -25,6 +25,12 @@
 },
 {
   "directory": "/home/devpc/EXTRAS/Projects/terrain-retry/build",
+  "command": "/usr/bin/clang++ -DRESOURCE_DIR=\\\"/home/devpc/EXTRAS/Projects/terrain-retry/assets/\\\" -DSPDLOG_COMPILED_LIB -DTR_DEBUG -I/home/devpc/EXTRAS/Projects/terrain-retry/src/terrain-retry/include -I/home/devpc/EXTRAS/Projects/terrain-retry/third-party/glad/include -I/home/devpc/EXTRAS/Projects/terrain-retry/third-party/glfw/include -I/home/devpc/EXTRAS/Projects/terrain-retry/third-party/imgui -I/home/devpc/EXTRAS/Projects/terrain-retry/third-party/spdlog/include -g -std=gnu++20 -fPIE @CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/texture.cpp.o.modmap -o CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/texture.cpp.o -c /home/devpc/EXTRAS/Projects/terrain-retry/src/terrain-retry/src/rendering/texture.cpp",
+  "file": "/home/devpc/EXTRAS/Projects/terrain-retry/src/terrain-retry/src/rendering/texture.cpp",
+  "output": "/home/devpc/EXTRAS/Projects/terrain-retry/build/CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/texture.cpp.o"
+},
+{
+  "directory": "/home/devpc/EXTRAS/Projects/terrain-retry/build",
   "command": "/usr/bin/clang++ -DRESOURCE_DIR=\\\"/home/devpc/EXTRAS/Projects/terrain-retry/assets/\\\" -DSPDLOG_COMPILED_LIB -DTR_DEBUG -I/home/devpc/EXTRAS/Projects/terrain-retry/src/terrain-retry/include -I/home/devpc/EXTRAS/Projects/terrain-retry/third-party/glad/include -I/home/devpc/EXTRAS/Projects/terrain-retry/third-party/glfw/include -I/home/devpc/EXTRAS/Projects/terrain-retry/third-party/imgui -I/home/devpc/EXTRAS/Projects/terrain-retry/third-party/spdlog/include -g -std=gnu++20 -fPIE @CMakeFiles/terrain-retry.dir/src/terrain-retry/src/scene.cpp.o.modmap -o CMakeFiles/terrain-retry.dir/src/terrain-retry/src/scene.cpp.o -c /home/devpc/EXTRAS/Projects/terrain-retry/src/terrain-retry/src/scene.cpp",
   "file": "/home/devpc/EXTRAS/Projects/terrain-retry/src/terrain-retry/src/scene.cpp",
   "output": "/home/devpc/EXTRAS/Projects/terrain-retry/build/CMakeFiles/terrain-retry.dir/src/terrain-retry/src/scene.cpp.o"

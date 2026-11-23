@@ -38,9 +38,9 @@ namespace TR
 		glDebugMessageControl( GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE );
 
 		mComputeShader.Init( RESOURCE_DIR "shaders/sample.compute.glsl" );
-		mShaderStorageBuffer.Init( nullptr, sizeof( unsigned int ) * 100 );
+		mTexture.Create( 10, 10, nullptr );
 
-		mShaderStorageBuffer.Bind( 0 );
+		mTexture.BindAsImage( 0 );
 
 		mComputeShader.SetUniform<unsigned int>( "uGridW", 10 );
 		mComputeShader.SetUniform<unsigned int>( "uGridH", 10 );

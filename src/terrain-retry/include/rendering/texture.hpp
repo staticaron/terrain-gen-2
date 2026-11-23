@@ -1,0 +1,22 @@
+#pragma once
+
+#include <filesystem>
+
+namespace TR
+{
+	class Texture
+	{
+	public:
+		void Load( const std::filesystem::path& filePath );
+		void Create( unsigned int width, unsigned int height, unsigned char* data = nullptr );
+
+		void Destroy();
+
+		void BindAsSampler( unsigned int index );
+		void BindAsImage( unsigned int index );
+
+	private:
+	private:
+		unsigned int mRendererID{ 0 };
+	};
+}
