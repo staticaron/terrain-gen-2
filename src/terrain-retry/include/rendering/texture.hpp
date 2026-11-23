@@ -12,6 +12,8 @@ namespace TR
 
 		void Destroy();
 
+		unsigned int GetRendererID() const { return mRendererID; }
+
 		void BindAsSampler( unsigned int index );
 		void BindAsImage( unsigned int index );
 

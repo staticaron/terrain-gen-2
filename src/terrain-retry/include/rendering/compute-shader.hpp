@@ -42,4 +42,13 @@ namespace TR
 		auto location = GetUniformLocation( uniformName );
 		glUniform1ui( location, value );
 	}
+
+	template <>
+	inline void ComputeShader::SetUniform( const std::string& uniformName, float value )
+	{
+		Bind();
+
+		auto location = GetUniformLocation( uniformName );
+		glUniform1f( location, value );
+	}
 }
