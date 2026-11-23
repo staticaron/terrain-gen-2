@@ -1,0 +1,641 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : 
+			[
+				{
+					"directoryIndex" : 6,
+					"id" : "Threads::Threads::@0550296b963579db0891",
+					"jsonFile" : "target-Threads__Threads-Debug-e132a988136b887f3eec.json",
+					"name" : "Threads::Threads",
+					"projectIndex" : 4
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "Threads::Threads::@556c92c420f14367ed0b",
+					"jsonFile" : "target-Threads__Threads-Debug-07c152144230759c5a79.json",
+					"name" : "Threads::Threads",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::X11::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__X11-Debug-1094b6811ec181ab25f3.json",
+					"name" : "X11::X11",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::X11_xcb::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__X11_xcb-Debug-813393b2d0b98bbafc5a.json",
+					"name" : "X11::X11_xcb",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xau::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xau-Debug-bee447608ba1a1a7c0ee.json",
+					"name" : "X11::Xau",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xcursor::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xcursor-Debug-cc2c46b84a1bb4792ed4.json",
+					"name" : "X11::Xcursor",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xext::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xext-Debug-56f756d82bc507530e34.json",
+					"name" : "X11::Xext",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xfixes::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xfixes-Debug-98148f1c7b6a90ed4e6a.json",
+					"name" : "X11::Xfixes",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xi::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xi-Debug-aad3057fdd228bde5742.json",
+					"name" : "X11::Xi",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xinerama::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xinerama-Debug-77577d5842e11dcc5407.json",
+					"name" : "X11::Xinerama",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xkb::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xkb-Debug-e0e194b48130356020c3.json",
+					"name" : "X11::Xkb",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xrandr::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xrandr-Debug-5586f42038caf98e9e1e.json",
+					"name" : "X11::Xrandr",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xrender::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xrender-Debug-2f03f24e67f51555753a.json",
+					"name" : "X11::Xrender",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::Xutil::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__Xutil-Debug-ee17dd9fd618582c8be5.json",
+					"name" : "X11::Xutil",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb-Debug-ac88d1f784f3dc8efcdc.json",
+					"name" : "X11::xcb",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_composite::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_composite-Debug-83bc3de5559ed3ca55b6.json",
+					"name" : "X11::xcb_composite",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_damage::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_damage-Debug-67a72b843d33535eac63.json",
+					"name" : "X11::xcb_damage",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_dpms::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_dpms-Debug-cf36b3b446cb1b72ea59.json",
+					"name" : "X11::xcb_dpms",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_dri2::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_dri2-Debug-942c566be732987c9fb5.json",
+					"name" : "X11::xcb_dri2",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_dri3::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_dri3-Debug-379ef694978fe146e990.json",
+					"name" : "X11::xcb_dri3",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_glx::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_glx-Debug-3624cd878c8c7f789888.json",
+					"name" : "X11::xcb_glx",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_present::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_present-Debug-87b329f0867b836804a8.json",
+					"name" : "X11::xcb_present",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_randr::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_randr-Debug-42d5ba4e1211867c3229.json",
+					"name" : "X11::xcb_randr",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_record::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_record-Debug-a3340d696e2e8397489d.json",
+					"name" : "X11::xcb_record",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_render::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_render-Debug-c9bef9b6943c06977e76.json",
+					"name" : "X11::xcb_render",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_res::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_res-Debug-95b351f6f6548bca3295.json",
+					"name" : "X11::xcb_res",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_screensaver::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_screensaver-Debug-ffae0cf16a3988ead430.json",
+					"name" : "X11::xcb_screensaver",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_shape::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_shape-Debug-291b94ad832424a646d9.json",
+					"name" : "X11::xcb_shape",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_shm::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_shm-Debug-6abe55ad03a7267da3ca.json",
+					"name" : "X11::xcb_shm",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_sync::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_sync-Debug-e8c0e46023d8c4a13f57.json",
+					"name" : "X11::xcb_sync",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_xf86dri::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_xf86dri-Debug-26f1d4c8f08724dcd108.json",
+					"name" : "X11::xcb_xf86dri",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_xfixes::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_xfixes-Debug-86ff5c99bb9f4d68b2eb.json",
+					"name" : "X11::xcb_xfixes",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_xinerama::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_xinerama-Debug-3061fd03ceda9c7f9745.json",
+					"name" : "X11::xcb_xinerama",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_xinput::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_xinput-Debug-e3ddf4a126dc9392d1d3.json",
+					"name" : "X11::xcb_xinput",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_xkb::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_xkb-Debug-3a24fb7686a451a60fa9.json",
+					"name" : "X11::xcb_xkb",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_xtest::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_xtest-Debug-a6bd64d48b810acc1474.json",
+					"name" : "X11::xcb_xtest",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_xv::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_xv-Debug-50bc1e39575af56cf5a8.json",
+					"name" : "X11::xcb_xv",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xcb_xvmc::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xcb_xvmc-Debug-29b6e2374b576a1cddcd.json",
+					"name" : "X11::xcb_xvmc",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "X11::xkbcommon::@281570e8f3ee925e5575",
+					"jsonFile" : "target-X11__xkbcommon-Debug-b1cc101f0fb86dff9b09.json",
+					"name" : "X11::xkbcommon",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 6,
+					"id" : "spdlog_header_only::@0550296b963579db0891",
+					"jsonFile" : "target-spdlog_header_only-Debug-0b8c5d7a02b046fe97a3.json",
+					"name" : "spdlog_header_only",
+					"projectIndex" : 4
+				}
+			],
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						2,
+						5,
+						6
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-fd6451d79dc282e2f566.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "4.3"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						4
+					]
+				},
+				{
+					"build" : "third-party/imgui",
+					"jsonFile" : "directory-third-party.imgui-Debug-685ebba5c0c1509e1e72.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.19"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "third-party/imgui",
+					"targetIndexes" : 
+					[
+						2
+					]
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						1
+					],
+					"build" : "third-party/glfw",
+					"childIndexes" : 
+					[
+						3,
+						4
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-third-party.glfw-Debug-6b434f1bd477119e900c.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 2,
+					"source" : "third-party/glfw",
+					"targetIndexes" : 
+					[
+						5
+					]
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38
+					],
+					"build" : "third-party/glfw/src",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-third-party.glfw.src-Debug-46c94436e76405c07975.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 2,
+					"projectIndex" : 2,
+					"source" : "third-party/glfw/src",
+					"targetIndexes" : 
+					[
+						1,
+						6
+					]
+				},
+				{
+					"build" : "third-party/glfw/docs",
+					"jsonFile" : "directory-third-party.glfw.docs-Debug-cb5c77ab8d7f1899bb7b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 2,
+					"projectIndex" : 2,
+					"source" : "third-party/glfw/docs"
+				},
+				{
+					"build" : "third-party/glad",
+					"jsonFile" : "directory-third-party.glad-Debug-3842d94fa718ab233711.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.19"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 3,
+					"source" : "third-party/glad",
+					"targetIndexes" : 
+					[
+						0
+					]
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						0,
+						39
+					],
+					"build" : "third-party/spdlog",
+					"jsonFile" : "directory-third-party.spdlog-Debug-a2bc100cd2c34532eaf2.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.10"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 4,
+					"source" : "third-party/spdlog",
+					"targetIndexes" : 
+					[
+						3
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1,
+						2,
+						3,
+						4
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "terrain-retry",
+					"targetIndexes" : 
+					[
+						4
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "imgui",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						2
+					]
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38
+					],
+					"directoryIndexes" : 
+					[
+						2,
+						3,
+						4
+					],
+					"name" : "GLFW",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						1,
+						5,
+						6
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						5
+					],
+					"name" : "glad",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						0
+					]
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						0,
+						39
+					],
+					"directoryIndexes" : 
+					[
+						6
+					],
+					"name" : "spdlog",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						3
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 5,
+					"id" : "glad::@7df3046305179975a1f5",
+					"jsonFile" : "target-glad-Debug-ebd5ed8905216907c70a.json",
+					"name" : "glad",
+					"projectIndex" : 3
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "glfw::@281570e8f3ee925e5575",
+					"jsonFile" : "target-glfw-Debug-61c1b9989c160994510a.json",
+					"name" : "glfw",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "imgui::@f25e255236e5718cdb52",
+					"jsonFile" : "target-imgui-Debug-53bffa50fe5aff7a09fa.json",
+					"name" : "imgui",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 6,
+					"id" : "spdlog::@0550296b963579db0891",
+					"jsonFile" : "target-spdlog-Debug-03a8f6d09defd12e4848.json",
+					"name" : "spdlog",
+					"projectIndex" : 4
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "terrain-retry::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-terrain-retry-Debug-40ec20c6b61474047d29.json",
+					"name" : "terrain-retry",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "uninstall::@556c92c420f14367ed0b",
+					"jsonFile" : "target-uninstall-Debug-892712a504483e551a25.json",
+					"name" : "uninstall",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "update_mappings::@281570e8f3ee925e5575",
+					"jsonFile" : "target-update_mappings-Debug-f4f3a13d278994f68880.json",
+					"name" : "update_mappings",
+					"projectIndex" : 2
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/devpc/EXTRAS/Projects/terrain-retry/build",
+		"source" : "/home/devpc/EXTRAS/Projects/terrain-retry"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	}
+}

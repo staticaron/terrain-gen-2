@@ -1,0 +1,13 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/devpc/EXTRAS/Projects/terrain-retry/build/cmake_install.cmake",
+		"/home/devpc/EXTRAS/Projects/terrain-retry/build/third-party/imgui/cmake_install.cmake",
+		"/home/devpc/EXTRAS/Projects/terrain-retry/build/third-party/glfw/cmake_install.cmake",
+		"/home/devpc/EXTRAS/Projects/terrain-retry/build/third-party/glfw/src/cmake_install.cmake",
+		"/home/devpc/EXTRAS/Projects/terrain-retry/build/third-party/glfw/docs/cmake_install.cmake",
+		"/home/devpc/EXTRAS/Projects/terrain-retry/build/third-party/glad/cmake_install.cmake",
+		"/home/devpc/EXTRAS/Projects/terrain-retry/build/third-party/spdlog/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

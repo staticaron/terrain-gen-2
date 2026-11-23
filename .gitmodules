@@ -1,0 +1,12 @@
+[submodule "third-party/imgui"]
+	path = third-party/imgui
+	url = https://github.com/staticaron/imgui-cmake.git
+[submodule "third-party/glfw"]
+	path = third-party/glfw
+	url = https://github.com/glfw/glfw.git
+[submodule "third-party/glad"]
+	path = third-party/glad
+	url = https://codeberg.org/staticaron/glad-cmake
+[submodule "third-party/spdlog"]
+	path = third-party/spdlog
+	url = https://github.com/gabime/spdlog.git
