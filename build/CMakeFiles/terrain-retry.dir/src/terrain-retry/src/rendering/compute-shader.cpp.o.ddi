@@ -1,9 +1,0 @@
-{
-  "revision": 0,
-  "rules": [
-    {
-      "primary-output": "CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/compute-shader.cpp.o"
-    }
-  ],
-  "version": 1
-}
