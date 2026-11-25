@@ -20,6 +20,7 @@ add_subdirectory("third-party/imgui")
 add_subdirectory("third-party/glfw")
 add_subdirectory("third-party/glad")
 add_subdirectory("third-party/spdlog")
+add_subdirectory("third-party/glm")
 
 add_executable("${PROJECT_NAME}" "${SOURCES}")
 
@@ -32,6 +33,7 @@ target_link_libraries("${PROJECT_NAME}"
 	glfw
 	imgui
 	spdlog
+	glm
 )
 
 target_compile_definitions("${PROJECT_NAME}" PUBLIC
