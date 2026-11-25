@@ -1,10 +1,9 @@
 #include "rendering/compute-shader.hpp"
 
+#include "helpers/filereader.hpp"
 #include "logger.hpp"
 
 #include <glad/glad.h>
-
-#include <fstream>
 
 namespace TR
 {
@@ -12,7 +11,7 @@ namespace TR
 	{
 		mRendererID = glCreateProgram();
 
-		auto sourceStr = GetSource( filepath );
+		auto sourceStr = FileReader::GetFileContents( filepath );
 		auto source = sourceStr.c_str();
 
 		unsigned int computeShader = glCreateShader( GL_COMPUTE_SHADER );
@@ -73,20 +72,6 @@ namespace TR
 	{
 		Bind();
 		glDispatchCompute( x, y, z );
-	}
-
-	std::string ComputeShader::GetSource( const std::filesystem::path& path )
-	{
-		std::ifstream file( path.c_str() );
-		ASSERT( file.is_open(), "Failed to open shader file @ {}", path.c_str() );
-
-		std::stringstream ss;
-
-		std::string line;
-		while ( std::getline( file, line ) )
-			ss << line << "\n";
-
-		return ss.str();
 	}
 
 	unsigned int ComputeShader::GetUniformLocation( const std::string& uniformName )

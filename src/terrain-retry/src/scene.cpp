@@ -41,10 +41,7 @@ namespace TR
 
 		mImGuiManager.Init( mWindow );
 
-		mComputeShader.Init( RESOURCE_DIR "shaders/sample.compute.glsl" );
-		mTexture.Create( 10, 10, nullptr );
-
-		RefreshNoise();
+		mTerrain.Init();
 
 		return true;
 	}
@@ -71,56 +68,19 @@ namespace TR
 	}
 
 	void Scene::Update() {}
-	void Scene::Render() {}
+
+	void Scene::Render()
+	{
+		mTerrain.Render();
+	}
 
 	void Scene::RenderImGui()
 	{
 		mImGuiManager.StartFrame();
 
-		ImGui::ShowDemoWindow();
-
-		bool changed = false;
-		if ( ImGui::Begin( "Noise Properties" ) )
-		{
-			changed = changed || ImGui::DragScalar( "Image Width", ImGuiDataType_U32, &mNoiseProperties.mGridW );
-			changed = changed || ImGui::DragScalar( "Image Height", ImGuiDataType_U32, &mNoiseProperties.mGridH );
-			ImGui::Spacing();
-
-			changed = changed || ImGui::DragScalar( "Octaves", ImGuiDataType_U32, &mNoiseProperties.mOctaves );
-			changed = changed || ImGui::DragFloat( "Frequency", &mNoiseProperties.mFrequency );
-			changed = changed || ImGui::DragFloat( "Lacunarity", &mNoiseProperties.mLacunarity );
-			changed = changed || ImGui::DragFloat( "Max Height", &mNoiseProperties.mMaxHeight );
-		}
-		ImGui::End();
-
-		if ( changed )
-		{
-			RefreshNoise();
-		}
-
-		ImGui::Image( mTexture.GetRendererID(), ImVec2{ 400, 400 } );
+		mTerrain.RenderImGui();
 
 		mImGuiManager.RenderFrame();
 	}
 
-	void Scene::RefreshNoise()
-	{
-		mTexture.Destroy();
-		mTexture.Create( mNoiseProperties.mGridW, mNoiseProperties.mGridH );
-
-		mTexture.BindAsImage( 0 );
-
-		mComputeShader.SetUniform<unsigned int>( "uGridW", mNoiseProperties.mGridW );
-		mComputeShader.SetUniform<unsigned int>( "uGridH", mNoiseProperties.mGridH );
-
-		mComputeShader.SetUniform<unsigned int>( "uOctaves", mNoiseProperties.mOctaves );
-		mComputeShader.SetUniform<float>( "uFrequency", mNoiseProperties.mFrequency );
-		mComputeShader.SetUniform<float>( "uLacunarity", mNoiseProperties.mLacunarity );
-		mComputeShader.SetUniform<float>( "uGain", mNoiseProperties.mGain );
-
-		mComputeShader.SetUniform<float>( "uXOffset", mNoiseProperties.mXOffset );
-		mComputeShader.SetUniform<float>( "uYOffset", mNoiseProperties.mYOffset );
-
-		mComputeShader.Dispatch( mNoiseProperties.mGridW, mNoiseProperties.mGridH, 1 );
-	}
 }

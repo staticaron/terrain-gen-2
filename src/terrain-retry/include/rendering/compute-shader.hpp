@@ -25,7 +25,6 @@ namespace TR
 		}
 
 	private:
-		std::string GetSource( const std::filesystem::path& path );
 		unsigned int GetUniformLocation( const std::string& uniformName );
 
 	private:

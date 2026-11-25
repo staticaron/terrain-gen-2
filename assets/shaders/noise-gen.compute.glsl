@@ -18,6 +18,8 @@ uniform float uGain;
 uniform float uXOffset;
 uniform float uYOffset;
 
+uniform float uZoom = 0.5f;
+
 float rand(vec2 co) {
     return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453);
 }
@@ -49,12 +51,12 @@ float get_noise_at_point(ivec2 point)
 
     float amplitude = 1.0;
 
-    int x = point.x;
-    int z = point.y;
+    float x = point.x * uZoom;
+    float z = point.y * uZoom;
 
     vec3 pos;
-    pos.x = (x / float(uGridW - 1)) - 0.5;
-    pos.z = (z / float(uGridH - 1)) - 0.5;
+    pos.x = (x / (uGridW - 1)) - 0.5;
+    pos.z = (z / (uGridH - 1)) - 0.5;
 
     float noise = 0.0;
     float maxValue = 0.0;
@@ -72,9 +74,9 @@ float get_noise_at_point(ivec2 point)
         octaves = octaves - 1;
     }
 
-    float normalizedNoise = noise / mix(1.0, maxValue, maxValue > 0);
-
-    return normalizedNoise;
+    // float normalizedNoise = noise / mix(1.0, maxValue, maxValue > 0);
+    //
+    return noise;
 }
 
 void main()
