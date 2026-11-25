@@ -36,18 +36,14 @@ namespace TR
 	template <>
 	inline void ComputeShader::SetUniform( const std::string& uniformName, unsigned int value )
 	{
-		Bind();
-
 		auto location = GetUniformLocation( uniformName );
-		glUniform1ui( location, value );
+		glProgramUniform1ui( mRendererID, location, value );
 	}
 
 	template <>
 	inline void ComputeShader::SetUniform( const std::string& uniformName, float value )
 	{
-		Bind();
-
 		auto location = GetUniformLocation( uniformName );
-		glUniform1f( location, value );
+		glProgramUniform1f( mRendererID, location, value );
 	}
 }

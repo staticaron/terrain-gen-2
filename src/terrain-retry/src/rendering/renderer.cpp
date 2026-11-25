@@ -17,6 +17,6 @@ namespace TR
 		ib.Bind();
 		shader.Bind();
 
-		glDrawElements( GL_TRIANGLES, ib.GetCount(), GL_UNSIGNED_BYTE, nullptr );
+		glDrawElements( GL_TRIANGLES, ib.GetCount(), GL_UNSIGNED_INT, nullptr );
 	}
 }

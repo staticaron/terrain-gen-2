@@ -26,13 +26,20 @@ namespace TR
 		glBindVertexArray( 0 );
 	}
 
-	void VertexArray::AttachIndexBuffer( const IndexBuffer& indexBuffer )
+	void VertexArray::EnableAttrib( unsigned int type, unsigned int count, unsigned int attributeIndex, unsigned int bindingIndex, unsigned int offset )
 	{
-		glVertexArrayElementBuffer( mRendererID, indexBuffer.GetRendererID() );
+		glEnableVertexArrayAttrib( mRendererID, attributeIndex );
+		glVertexArrayAttribFormat( mRendererID, attributeIndex, count, type, GL_FALSE, offset );
+		glVertexArrayAttribBinding( mRendererID, attributeIndex, bindingIndex );
 	}
 
 	void VertexArray::AttachVertexBuffer( const VertexBuffer& vertexBuffer, unsigned int bindingIndex, unsigned int stride )
 	{
 		glVertexArrayVertexBuffer( mRendererID, bindingIndex, vertexBuffer.GetRendererID(), 0, stride );
+	}
+
+	void VertexArray::AttachIndexBuffer( const IndexBuffer& indexBuffer )
+	{
+		glVertexArrayElementBuffer( mRendererID, indexBuffer.GetRendererID() );
 	}
 }

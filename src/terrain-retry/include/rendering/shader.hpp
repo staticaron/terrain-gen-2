@@ -1,6 +1,8 @@
 #pragma once
 
 #include <glad/glad.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 #include <filesystem>
 #include <string>
@@ -36,9 +38,14 @@ namespace TR
 	template <>
 	inline void Shader::SetUniform( const std::string& uniformName, float value )
 	{
-		Bind();
-
 		auto location = GetUniformLocation( uniformName );
-		glUniform1f( location, value );
+		glProgramUniform1f( mRendererID, location, value );
+	}
+
+	template <>
+	inline void Shader::SetUniform( const std::string& uniformName, glm::mat4 value )
+	{
+		auto location = GetUniformLocation( uniformName );
+		glProgramUniformMatrix4fv( mRendererID, location, 1, GL_FALSE, glm::value_ptr( value ) );
 	}
 }

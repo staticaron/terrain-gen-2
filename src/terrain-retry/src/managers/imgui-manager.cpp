@@ -39,7 +39,8 @@ namespace TR
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
 
-		ImGui::DockSpaceOverViewport( 0, ImGui::GetMainViewport() );
+		ImGuiDockNodeFlags mainDockFlags = ImGuiDockNodeFlags_PassthruCentralNode;
+		ImGui::DockSpaceOverViewport( ImGui::GetID( "Dockspace" ), ImGui::GetMainViewport(), mainDockFlags );
 	}
 
 	void ImGuiManager::RenderFrame()

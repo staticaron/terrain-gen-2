@@ -8,6 +8,8 @@ namespace TR
 	{
 		glCreateBuffers( 1, &mRendererID );
 		glNamedBufferStorage( mRendererID, sizeof( unsigned int ) * count, data, GL_DYNAMIC_STORAGE_BIT );
+
+		mCount = count;
 	}
 
 	void IndexBuffer::Destroy()

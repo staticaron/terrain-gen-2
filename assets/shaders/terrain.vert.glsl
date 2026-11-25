@@ -1,18 +1,19 @@
 #version 460 core
 
+layout(location = 0) in vec4 aPosition;
+layout(location = 1) in vec4 aColor;
+
 layout(std140, binding = 0) uniform TransformMtx {
     mat4 uView;
     mat4 uProj;
 };
 
-layout(std430, binding = 0) readonly buffer Points {
-    vec4 point[];
-};
-
 uniform mat4 uModel;
+
+out vec4 vCol;
 
 void main()
 {
-    vec4 pt = point[gl_VertexID];
-    gl_Position = vec4(aPosition);
+    gl_Position = uProj * uView * uModel * aPosition;
+    vCol = aColor;
 }

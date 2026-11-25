@@ -17,9 +17,24 @@ namespace TR
 		glAttachShader( mRendererID, vertexShader );
 		glAttachShader( mRendererID, fragmentShader );
 
+		// Link Shaders into the Program
 		glLinkProgram( mRendererID );
-		glValidateProgram( mRendererID );
+		auto programLinked = 0;
+		glGetProgramiv( mRendererID, GL_LINK_STATUS, &programLinked );
+		if ( programLinked == false )
+		{
+			int length;
+			glGetProgramiv( mRendererID, GL_INFO_LOG_LENGTH, &length );
 
+			char* msg = static_cast<char*>( alloca( sizeof( char ) * length ) );
+			glGetProgramInfoLog( mRendererID, length, &length, msg );
+
+			ERROR( "Failed to link program @ {}\n : {}", vertPath.c_str(), msg );
+			return;
+		}
+
+		// Validate the program
+		glValidateProgram( mRendererID );
 		auto programValidated = 0;
 		glGetProgramiv( mRendererID, GL_VALIDATE_STATUS, &programValidated );
 		if ( programValidated == false )
@@ -58,7 +73,7 @@ namespace TR
 		std::string shaderSource = FileReader::GetFileContents( filepath );
 		auto shaderSrc = shaderSource.c_str();
 
-		unsigned int shader = glCreateShader( GL_VERTEX_SHADER );
+		unsigned int shader = glCreateShader( shaderType );
 		glShaderSource( shader, 1, &shaderSrc, nullptr );
 		glCompileShader( shader );
 
@@ -76,6 +91,7 @@ namespace TR
 			return -1;
 		}
 
+		INFO( "Shader Compiled Successfully @ {}", filepath.c_str() );
 		return shader;
 	}
 
