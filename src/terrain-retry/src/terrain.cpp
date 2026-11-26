@@ -1,5 +1,7 @@
 #include "terrain.hpp"
 
+#include "primitives/vertex.hpp"
+
 #include <glad/glad.h>
 #include <glm/ext/matrix_clip_space.hpp>
 #include <glm/glm.hpp>
@@ -48,12 +50,12 @@ namespace TR
 		mTransformationMtxUniformBuffer.Bind( 0 );
 
 		// clang-format off
-		float vertices[] = 
+		std::array<Vertex, 4> vertices = 
 		{
-			-0.5f, -0.5f, -10.0f, 2.0f, 2.0f, 2.0f, 2.0f,
-			 0.5f, -0.5f, -10.0f, 2.0f, 2.0f, 2.0f, 2.0f,
-			 0.5f,  0.5f, -10.0f, 2.0f, 2.0f, 2.0f, 2.0f,
-			-0.5f, 0.5f,-10.0f, 2.0f, 2.0f, 2.0f, 2.0f,
+			Vertex{ {-0.5f, -0.5f, -10.0f, 1.0f},{ 1.0f, 1.0f, 1.0f, 1.0f }},
+			Vertex{ { 0.5f, -0.5f, -10.0f, 1.0f},{ 1.0f, 1.0f, 1.0f, 1.0f }},
+			Vertex{ { 0.5f,  0.5f, -10.0f, 1.0f},{ 1.0f, 1.0f, 1.0f, 1.0f }},
+			Vertex{ {-0.5f,  0.5f, -10.0f, 1.0f},{ 1.0f, 1.0f, 1.0f, 1.0f }},
 		};
 
 		unsigned int indices[] = 
@@ -65,16 +67,17 @@ namespace TR
 
 		mVertexArray.Init();
 
-		mVertexBuffer.Init( vertices, 4 * 7 * sizeof( float ) );
+		mVertexBuffer.Init( vertices.data(), sizeof( Vertex ) * vertices.size() );
 		mIndexBuffer.Init( indices, 6 );
+
 		mShader.Init( RESOURCE_DIR "shaders/terrain.vert.glsl", RESOURCE_DIR "shaders/terrain.frag.glsl" );
 		mShader.SetUniform<glm::mat4>( "uModel", glm::mat4{ 1.0f } );
 
-		mVertexArray.AttachVertexBuffer( mVertexBuffer, 0, sizeof( float ) * 7 );
+		mVertexArray.AttachVertexBuffer( mVertexBuffer, 0, sizeof( Vertex ) );
 		mVertexArray.AttachIndexBuffer( mIndexBuffer );
 
-		mVertexArray.EnableAttrib( GL_FLOAT, 3, 0, 0, 0 );
-		mVertexArray.EnableAttrib( GL_FLOAT, 4, 1, 0, sizeof( float ) * 3 );
+		mVertexArray.EnableAttrib( GL_FLOAT, 4, 0, 0, 0 );
+		mVertexArray.EnableAttrib( GL_FLOAT, 4, 1, 0, offsetof( Vertex, Color ) );
 
 		mRenderer.Init();
 	}
