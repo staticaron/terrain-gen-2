@@ -1,14 +1,12 @@
 #pragma once
 
 #include "rendering/compute-shader.hpp"
-#include "rendering/index-buffer.hpp"
 #include "rendering/renderer.hpp"
 #include "rendering/shader-storage-buffer.hpp"
 #include "rendering/shader.hpp"
 #include "rendering/texture.hpp"
 #include "rendering/uniform-buffer.hpp"
 #include "rendering/vertex-array.hpp"
-#include "rendering/vertex-buffer.hpp"
 
 namespace TR
 {
@@ -41,10 +39,12 @@ namespace TR
 
 	private:
 		void RefreshNoise();
+		void RefreshPoints();
 
 	private:
 		ComputeShader mTerrainPointGenerator{};
 		ShaderStorageBuffer mTerrainPointStorage{};
+		ShaderStorageBuffer mTerrainIndicesStorage{};
 
 		ComputeShader mNoiseGenerator{};
 		Texture mNoiseStorageTexture{};
@@ -53,10 +53,10 @@ namespace TR
 
 		UniformBuffer mTransformationMtxUniformBuffer;
 		VertexArray mVertexArray{};
-		VertexBuffer mVertexBuffer{};
-		IndexBuffer mIndexBuffer{};
 		Shader mShader{};
 
 		Renderer mRenderer{};
+
+		glm::vec3 mTerrainPosition{};
 	};
 }

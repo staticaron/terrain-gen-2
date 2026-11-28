@@ -1,6 +1,7 @@
 #include "rendering/vertex-array.hpp"
 
 #include "rendering/index-buffer.hpp"
+#include "rendering/shader-storage-buffer.hpp"
 #include "rendering/vertex-buffer.hpp"
 
 #include <glad/glad.h>
@@ -38,8 +39,18 @@ namespace TR
 		glVertexArrayVertexBuffer( mRendererID, bindingIndex, vertexBuffer.GetRendererID(), 0, stride );
 	}
 
+	void VertexArray::AttachVertexBuffer( const unsigned int& shaderStorageBufferID, unsigned int bindingIndex, unsigned int stride )
+	{
+		glVertexArrayVertexBuffer( mRendererID, bindingIndex, shaderStorageBufferID, 0, stride );
+	}
+
 	void VertexArray::AttachIndexBuffer( const IndexBuffer& indexBuffer )
 	{
 		glVertexArrayElementBuffer( mRendererID, indexBuffer.GetRendererID() );
+	}
+
+	void VertexArray::AttachIndexBuffer( const unsigned int& bufferRendererID )
+	{
+		glVertexArrayElementBuffer( mRendererID, bufferRendererID );
 	}
 }

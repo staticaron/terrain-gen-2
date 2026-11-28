@@ -4,10 +4,12 @@
 
 namespace TR
 {
-	void ShaderStorageBuffer::Init( void* data, unsigned int size )
+	void ShaderStorageBuffer::Init( void* data, unsigned int count, unsigned int stride )
 	{
+		mStride = stride;
+
 		glCreateBuffers( 1, &mRendererID );
-		glNamedBufferStorage( mRendererID, size, data, GL_DYNAMIC_STORAGE_BIT );
+		glNamedBufferStorage( mRendererID, count * stride, data, GL_DYNAMIC_STORAGE_BIT );
 	}
 
 	void ShaderStorageBuffer::Destroy()

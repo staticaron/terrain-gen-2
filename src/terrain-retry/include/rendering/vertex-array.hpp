@@ -3,6 +3,7 @@
 namespace TR
 {
 	class VertexBuffer;
+	class ShaderStorageBuffer;
 	class IndexBuffer;
 }
 
@@ -22,7 +23,9 @@ namespace TR
 		unsigned int GetRendererID() const { return mRendererID; }
 
 		void AttachVertexBuffer( const VertexBuffer& vertexBuffer, unsigned int bindingIndex, unsigned int stride );
+		void AttachVertexBuffer( const unsigned int& shaderStorageBufferID, unsigned int bindingIndex, unsigned int stride );
 		void AttachIndexBuffer( const IndexBuffer& indexBuffer );
+		void AttachIndexBuffer( const unsigned int& bufferRendererID );
 
 	private:
 	private:
