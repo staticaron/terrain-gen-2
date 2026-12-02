@@ -32,10 +32,15 @@ void main()
 
     ivec2 noiseSize = imageSize(noiseTex);
 
-    float terrainHeight0 = imageLoad(noiseTex, ivec2(x, y)).x;
-    float terrainHeight1 = imageLoad(noiseTex, ivec2(x + 1, y)).x;
-    float terrainHeight2 = imageLoad(noiseTex, ivec2(x + 1, y + 1)).x;
-    float terrainHeight3 = imageLoad(noiseTex, ivec2(x, y + 1)).x;
+    ivec2 Xcoord = ivec2(clamp(x, 0, uGridX), clamp(x + 1, 0, uGridX - 1));
+    ivec2 Ycoord = ivec2(clamp(y, 0, uGridY), clamp(y + 1, 0, uGridY - 1));
+
+    // clang-format off
+    float terrainHeight0 = imageLoad(noiseTex, ivec2(Xcoord.x, Ycoord.x)).x;
+    float terrainHeight1 = imageLoad(noiseTex, ivec2(Xcoord.y, Ycoord.x)).x;
+    float terrainHeight2 = imageLoad(noiseTex, ivec2(Xcoord.y, Ycoord.y)).x;
+    float terrainHeight3 = imageLoad(noiseTex, ivec2(Xcoord.x, Ycoord.y)).x;
+    // clang-format on
 
     point[vertexStartLocation + 0] = vec4(x * terrainSize, terrainHeight0 * terrainSize * 5, y * terrainSize, 1.0f);
     point[vertexStartLocation + 1] = vec4(x * terrainSize + terrainSize, terrainHeight1 * terrainSize * 5, y * terrainSize, 1.0f);
