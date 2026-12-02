@@ -20,6 +20,7 @@ add_subdirectory("third-party/imgui")
 add_subdirectory("third-party/glfw")
 add_subdirectory("third-party/glad")
 add_subdirectory("third-party/spdlog")
+add_subdirectory("third-party/stb_image")
 add_subdirectory("third-party/glm")
 
 add_executable("${PROJECT_NAME}" "${SOURCES}")
@@ -33,6 +34,7 @@ target_link_libraries("${PROJECT_NAME}"
 	glfw
 	imgui
 	spdlog
+	stb_image
 	glm
 )
 
