@@ -20,5 +20,6 @@ namespace TR
 	private:
 	private:
 		unsigned int mRendererID{ 0 };
+		int mWidth{ 0 }, mHeight{ 0 }, mChannels{ 0 };
 	};
 }

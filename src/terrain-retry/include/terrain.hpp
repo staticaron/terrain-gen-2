@@ -58,5 +58,6 @@ namespace TR
 		Renderer mRenderer{};
 
 		glm::vec3 mTerrainPosition{};
+		glm::vec3 mTerrainRotation{};
 	};
 }

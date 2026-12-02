@@ -2,9 +2,13 @@
 
 #include "primitives/vertex.hpp"
 
-#include <glad/glad.h>
+#define GLM_ENABLE_EXPERIMENTAL
 #include <glm/ext/matrix_clip_space.hpp>
 #include <glm/glm.hpp>
+#include <glm/gtc/quaternion.hpp>
+#include <glm/gtx/euler_angles.hpp>
+
+#include <glad/glad.h>
 #include <imgui.h>
 
 namespace TR
@@ -15,7 +19,9 @@ namespace TR
 		//
 		//
 		mNoiseGenerator.Init( RESOURCE_DIR "shaders/noise-gen.compute.glsl" );
-		mNoiseStorageTexture.Create( 10, 10, nullptr );
+		// mNoiseStorageTexture.Load( RESOURCE_DIR "textures/sample.png" );
+
+		mNoiseStorageTexture.Create( 100, 100, nullptr );
 		RefreshNoise();
 
 		// Generate the terrain points based on the noise texture
@@ -25,8 +31,8 @@ namespace TR
 
 		// 4  * float * 4   * 100 = 4 * 4 * 100 = 1600
 		// 6 * unsigned int * 100 = 6 * 4 * 100 = 2000
-		mTerrainPointStorage.Init( nullptr, 400, sizeof( Vertex ) );
-		mTerrainIndicesStorage.Init( nullptr, 600, sizeof( unsigned ) );
+		mTerrainPointStorage.Init( nullptr, mTerrainProperties.mGridW * mTerrainProperties.mGridH * 4, sizeof( Vertex ) );
+		mTerrainIndicesStorage.Init( nullptr, mTerrainProperties.mGridW * mTerrainProperties.mGridH * 6, sizeof( unsigned ) );
 
 		RefreshPoints();
 
@@ -35,7 +41,9 @@ namespace TR
 		//
 		glm::mat4 projMtx = glm::perspective( glm::radians( 90.0f ), 16 / 9.0f, 1.0f, 100000.0f );
 		glm::mat4 viewMtx = glm::mat4( 1.0f );
-		glm::mat4 modelMtx = glm::translate( glm::mat4( 1.0f ), mTerrainPosition );
+
+		glm::mat4 modelRotationMtx = glm::eulerAngleXYZ( mTerrainRotation.x, mTerrainRotation.y, mTerrainRotation.z );
+		glm::mat4 modelMtx = glm::translate( modelRotationMtx, mTerrainPosition );
 
 		glm::mat4 transformationMtx[] = { viewMtx, projMtx };
 		mTransformationMtxUniformBuffer.Init( nullptr, sizeof( glm::mat4 ) * 2 );
@@ -60,7 +68,7 @@ namespace TR
 	void Terrain::Update() {}
 	void Terrain::Render()
 	{
-		mRenderer.Render( mVertexArray, 600, mShader );
+		mRenderer.Render( mVertexArray, mTerrainProperties.mGridW * mTerrainProperties.mGridH * 6, mShader );
 	}
 
 	void Terrain::RenderImGui()
@@ -70,7 +78,8 @@ namespace TR
 		if ( ImGui::Begin( "Texture Properties" ) )
 		{
 			ImGui::SeparatorText( "Transform" );
-			moved = ImGui::DragFloat3( "Position", glm::value_ptr( mTerrainPosition ) );
+			moved = ImGui::DragFloat3( "Position", glm::value_ptr( mTerrainPosition ) ) || moved;
+			moved = ImGui::DragFloat3( "Rotation", glm::value_ptr( mTerrainRotation ) ) || moved;
 
 			ImGui::SeparatorText( "Noise Properties" );
 			changed = ImGui::DragScalar( "Image Width", ImGuiDataType_U32, &mTerrainProperties.mGridW ) || changed;
@@ -96,7 +105,9 @@ namespace TR
 
 		if ( moved )
 		{
-			glm::mat4 modelMtx = glm::translate( glm::mat4( 1.0f ), mTerrainPosition );
+			glm::mat4 modelRotationMtx = glm::eulerAngleXYZ( mTerrainRotation.x, mTerrainRotation.y, mTerrainRotation.z );
+			glm::mat4 modelMtx = glm::translate( modelRotationMtx, mTerrainPosition );
+
 			mShader.SetUniform( "uModel", modelMtx );
 		}
 
@@ -133,9 +144,9 @@ namespace TR
 		mTerrainIndicesStorage.Bind( 1 );
 		mNoiseStorageTexture.BindAsImage( 0 );
 
-		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridX", 10 );
-		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridY", 10 );
+		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridX", mTerrainProperties.mGridW );
+		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridY", mTerrainProperties.mGridH );
 
-		mTerrainPointGenerator.Dispatch( 10, 10, 1 );
+		mTerrainPointGenerator.Dispatch( mTerrainProperties.mGridW, mTerrainProperties.mGridH, 1 );
 	}
 }
