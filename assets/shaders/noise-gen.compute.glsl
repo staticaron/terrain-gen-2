@@ -87,7 +87,7 @@ void main()
     if (x >= uGridW || y >= uGridH)
         return;
 
-    float noise = get_noise_at_point(ivec2(x, y));
+    float noise = get_noise_at_point(ivec2(x, y)) + 0.5;
 
     imageStore(imgOutput, ivec2(x, y), vec4(noise, noise, noise, 1.0));
 }
