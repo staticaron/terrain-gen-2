@@ -78,7 +78,12 @@ float get_noise_at_point(ivec2 point)
 
     // float normalizedNoise = noise / mix(1.0, maxValue, maxValue > 0);
 
-    return noise;
+    if (maxValue > 0.0)
+    {
+        noise /= maxValue;
+    }
+
+    return noise * 0.5 + 0.5;
 }
 
 void main()
@@ -89,7 +94,7 @@ void main()
     if (x >= uGridW + 1 || y >= uGridH + 1)
         return;
 
-    float noise = get_noise_at_point(ivec2(x, y)) + uDisplacementAmount;
+    float noise = get_noise_at_point(ivec2(x, y));
 
     imageStore(imgOutput, ivec2(x, y), vec4(noise, noise, noise, 1.0));
 }

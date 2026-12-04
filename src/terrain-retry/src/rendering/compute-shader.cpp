@@ -33,7 +33,23 @@ namespace TR
 		}
 
 		glAttachShader( mRendererID, computeShader );
+
 		glLinkProgram( mRendererID );
+		auto programLinked = 0;
+		glGetProgramiv( mRendererID, GL_LINK_STATUS, &programLinked );
+		if ( programLinked == 0 )
+		{
+			int length;
+			glGetProgramiv( mRendererID, GL_INFO_LOG_LENGTH, &length );
+
+			char* msg = static_cast<char*>( alloca( sizeof( char ) * length ) );
+			glGetProgramInfoLog( mRendererID, length, &length, msg );
+
+			ERROR( "Failed to Link Program @ {}", filepath.c_str() );
+			ERROR( "Error : {}", msg );
+			return;
+		}
+
 		glValidateProgram( mRendererID );
 
 		auto programValidated = 0;
@@ -46,7 +62,8 @@ namespace TR
 			char* msg = static_cast<char*>( alloca( sizeof( char ) * length ) );
 			glGetProgramInfoLog( mRendererID, length, &length, msg );
 
-			ERROR( "Failed to validate program : {}", msg );
+			ERROR( "Failed to Validate Program @ {}", filepath.c_str() );
+			ERROR( "Error : {}", msg );
 			return;
 		}
 

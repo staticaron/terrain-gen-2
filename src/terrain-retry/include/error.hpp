@@ -19,8 +19,6 @@ namespace TR
 			ERROR( "---------------" );
 			ERROR( "Debug message ({}) : {}", id, message );
 
-			raise( SIGTRAP );
-
 			switch ( source )
 			{
 			case GL_DEBUG_SOURCE_API:
