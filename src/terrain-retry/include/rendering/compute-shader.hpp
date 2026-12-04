@@ -1,6 +1,7 @@
 #pragma once
 
 #include <glad/glad.h>
+#include <glm/glm.hpp>
 
 #include <filesystem>
 #include <unordered_map>
@@ -45,5 +46,12 @@ namespace TR
 	{
 		auto location = GetUniformLocation( uniformName );
 		glProgramUniform1f( mRendererID, location, value );
+	}
+
+	template <>
+	inline void ComputeShader::SetUniform( const std::string& uniformName, glm::vec3 value )
+	{
+		auto location = GetUniformLocation( uniformName );
+		glProgramUniform3f( mRendererID, location, value.x, value.y, value.z );
 	}
 }

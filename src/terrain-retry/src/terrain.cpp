@@ -19,9 +19,8 @@ namespace TR
 		//
 		//
 		mNoiseGenerator.Init( RESOURCE_DIR "shaders/noise-gen.compute.glsl" );
-		// mNoiseStorageTexture.Load( RESOURCE_DIR "textures/sample.png" );
+		mNoiseStorageTexture.Create( mTerrainProperties.mGridW + 1, mTerrainProperties.mGridH + 1, nullptr );
 
-		mNoiseStorageTexture.Create( 100, 100, nullptr );
 		RefreshNoise();
 
 		// Generate the terrain points based on the noise texture
@@ -88,6 +87,9 @@ namespace TR
 			changed = ImGui::DragScalar( "Octaves", ImGuiDataType_U32, &mTerrainProperties.mOctaves ) || changed;
 			changed = ImGui::DragFloat( "Frequency", &mTerrainProperties.mFrequency ) || changed;
 			changed = ImGui::DragFloat( "Lacunarity", &mTerrainProperties.mLacunarity ) || changed;
+			changed = ImGui::DragFloat( "Gain", &mTerrainProperties.mGain ) || changed;
+			changed = ImGui::DragFloat( "Displace", &mTerrainProperties.mDisplacementAmount ) || changed;
+
 			changed = ImGui::DragFloat( "Max Height", &mTerrainProperties.mMaxHeight ) || changed;
 
 			changed = ImGui::DragFloat( "Offset X", &mTerrainProperties.mXOffset ) || changed;
@@ -118,24 +120,25 @@ namespace TR
 	void Terrain::RefreshNoise()
 	{
 		mNoiseStorageTexture.Destroy();
-		mNoiseStorageTexture.Create( mTerrainProperties.mGridW, mTerrainProperties.mGridH );
+		mNoiseStorageTexture.Create( mTerrainProperties.mGridW + 1, mTerrainProperties.mGridH + 1 );
 
 		mNoiseStorageTexture.BindAsImage( 0 );
 
-		mNoiseGenerator.SetUniform<unsigned int>( "uGridW", mTerrainProperties.mGridW );
-		mNoiseGenerator.SetUniform<unsigned int>( "uGridH", mTerrainProperties.mGridH );
+		mNoiseGenerator.SetUniform<unsigned int>( "uGridW", mTerrainProperties.mGridW + 1 );
+		mNoiseGenerator.SetUniform<unsigned int>( "uGridH", mTerrainProperties.mGridH + 1 );
 
 		mNoiseGenerator.SetUniform<unsigned int>( "uOctaves", mTerrainProperties.mOctaves );
 		mNoiseGenerator.SetUniform<float>( "uFrequency", mTerrainProperties.mFrequency );
 		mNoiseGenerator.SetUniform<float>( "uLacunarity", mTerrainProperties.mLacunarity );
 		mNoiseGenerator.SetUniform<float>( "uGain", mTerrainProperties.mGain );
+		mNoiseGenerator.SetUniform<float>( "uDisplacementAmount", mTerrainProperties.mDisplacementAmount );
 
 		mNoiseGenerator.SetUniform<float>( "uXOffset", mTerrainProperties.mXOffset );
 		mNoiseGenerator.SetUniform<float>( "uYOffset", mTerrainProperties.mYOffset );
 
 		mNoiseGenerator.SetUniform<float>( "uZoom", mTerrainProperties.mZoom );
 
-		mNoiseGenerator.Dispatch( mTerrainProperties.mGridW, mTerrainProperties.mGridH, 1 );
+		mNoiseGenerator.Dispatch( mTerrainProperties.mGridW + 1, mTerrainProperties.mGridH + 1, 1 );
 	}
 
 	void Terrain::RefreshPoints()
@@ -146,6 +149,8 @@ namespace TR
 
 		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridX", mTerrainProperties.mGridW );
 		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridY", mTerrainProperties.mGridH );
+
+		mTerrainPointGenerator.SetUniform<glm::vec3>( "uTerrainSize", glm::vec3{ 100.0f, mTerrainProperties.mMaxHeight, 100.0f } );
 
 		mTerrainPointGenerator.Dispatch( mTerrainProperties.mGridW, mTerrainProperties.mGridH, 1 );
 	}

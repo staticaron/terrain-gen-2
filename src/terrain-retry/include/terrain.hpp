@@ -18,8 +18,9 @@ namespace TR
 		float mFrequency{ 1.0f };
 		float mLacunarity{ 2.0f };
 		float mGain{ 0.4f };
+		float mDisplacementAmount{ 0.0f };
 
-		float mMaxHeight{ 1.0f };
+		float mMaxHeight{ 100.0f };
 
 		float mXOffset{ 0.0f };
 		float mYOffset{ 0.0f };

@@ -15,6 +15,8 @@ uniform float uAmplitude;
 uniform float uLacunarity;
 uniform float uGain;
 
+uniform float uDisplacementAmount = 0.0f;
+
 uniform float uXOffset;
 uniform float uYOffset;
 
@@ -75,7 +77,7 @@ float get_noise_at_point(ivec2 point)
     }
 
     // float normalizedNoise = noise / mix(1.0, maxValue, maxValue > 0);
-    //
+
     return noise;
 }
 
@@ -84,10 +86,10 @@ void main()
     uint x = gl_WorkGroupID.x;
     uint y = gl_WorkGroupID.y;
 
-    if (x >= uGridW || y >= uGridH)
+    if (x >= uGridW + 1 || y >= uGridH + 1)
         return;
 
-    float noise = get_noise_at_point(ivec2(x, y)) + 0.5;
+    float noise = get_noise_at_point(ivec2(x, y)) + uDisplacementAmount;
 
     imageStore(imgOutput, ivec2(x, y), vec4(noise, noise, noise, 1.0));
 }
