@@ -5,8 +5,12 @@
 #include "rendering/shader-storage-buffer.hpp"
 #include "rendering/shader.hpp"
 #include "rendering/texture.hpp"
-#include "rendering/uniform-buffer.hpp"
 #include "rendering/vertex-array.hpp"
+
+namespace TR
+{
+	struct LightingProperties;
+}
 
 namespace TR
 {
@@ -18,7 +22,6 @@ namespace TR
 		float mFrequency{ 1.0f };
 		float mLacunarity{ 2.0f };
 		float mGain{ 0.4f };
-		float mDisplacementAmount{ 0.0f };
 
 		float mMaxHeight{ 100.0f };
 
@@ -31,14 +34,15 @@ namespace TR
 	class Terrain
 	{
 	public:
-		void Init();
+		void Init( const TerrainProperties& properties );
 		void Destroy();
 
 		void Update();
-		void Render();
+		void Render( const Renderer& renderer, const LightingProperties& lightingProperties );
 		void RenderImGui();
 
-	private:
+		void UpdateTerrainProperties( const TerrainProperties& newTerrainProperties ) { mTerrainProperties = newTerrainProperties; }
+
 		void RefreshNoise();
 		void RefreshPoints();
 
@@ -52,11 +56,8 @@ namespace TR
 
 		TerrainProperties mTerrainProperties;
 
-		UniformBuffer mTransformationMtxUniformBuffer;
 		VertexArray mVertexArray{};
 		Shader mShader{};
-
-		Renderer mRenderer{};
 
 		glm::vec3 mTerrainPosition{};
 		glm::vec3 mTerrainRotation{};

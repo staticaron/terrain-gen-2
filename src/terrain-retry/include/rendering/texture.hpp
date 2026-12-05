@@ -1,5 +1,7 @@
 #pragma once
 
+#include <glad/glad.h>
+
 #include <filesystem>
 
 namespace TR
@@ -8,7 +10,7 @@ namespace TR
 	{
 	public:
 		void Load( const std::filesystem::path& filePath );
-		void Create( unsigned int width, unsigned int height, unsigned char* data = nullptr );
+		void Create( unsigned int width, unsigned int height, unsigned char* data = nullptr, unsigned int filterType = GL_LINEAR, unsigned int internalFormat = GL_RGBA8 );
 
 		void Destroy();
 

@@ -1,6 +1,5 @@
 #include "rendering/texture.hpp"
 
-#include <glad/glad.h>
 #include <stb_image/stb_image.h>
 
 namespace TR
@@ -23,17 +22,15 @@ namespace TR
 		stbi_image_free( data );
 	}
 
-	void Texture::Create( unsigned int width, unsigned int height, unsigned char* data )
+	void Texture::Create( unsigned int width, unsigned int height, unsigned char* data, unsigned int filterType, unsigned int internalFormat )
 	{
 		glCreateTextures( GL_TEXTURE_2D, 1, &mRendererID );
-		glTextureStorage2D( mRendererID, 1, GL_RGBA8, width, height );
+		glTextureStorage2D( mRendererID, 1, internalFormat, width, height );
 
-		glTextureParameteri( mRendererID, GL_TEXTURE_MAG_FILTER, GL_LINEAR );
-		glTextureParameteri( mRendererID, GL_TEXTURE_MIN_FILTER, GL_LINEAR );
+		glTextureParameteri( mRendererID, GL_TEXTURE_MAG_FILTER, filterType );
+		glTextureParameteri( mRendererID, GL_TEXTURE_MIN_FILTER, filterType );
 		glTextureParameteri( mRendererID, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE );
 		glTextureParameteri( mRendererID, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE );
-
-		glClearTexImage( mRendererID, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr );
 	}
 
 	void Texture::Destroy()

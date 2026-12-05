@@ -10,11 +10,17 @@ namespace TR
 	void Renderer::Init() {}
 	void Renderer::Destroy() {}
 
-	void Renderer::Render( const VertexArray& va, unsigned int count, const Shader& shader )
+	void Renderer::Render( const VertexArray& va, unsigned int count, const Shader& shader ) const
 	{
 		va.Bind();
 		shader.Bind();
 
+		glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
 		glDrawElements( GL_TRIANGLES, count, GL_UNSIGNED_INT, nullptr );
+
+		/*
+		glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
+		glDrawElements( GL_TRIANGLES, count, GL_UNSIGNED_INT, nullptr );
+		*/
 	}
 }

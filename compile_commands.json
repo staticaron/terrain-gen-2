@@ -31,6 +31,12 @@
 },
 {
   "directory": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/build",
+  "command": "/usr/bin/clang++ -DRESOURCE_DIR=\\\"/home/devpc/EXTRAS/Projects/c++/terrain-retry/assets/\\\" -DSPDLOG_COMPILED_LIB -DTR_DEBUG -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glad/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glfw/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/imgui -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/spdlog/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/stb_image/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glm -g -std=gnu++20 -fPIE @CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/frame-buffer.cpp.o.modmap -o CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/frame-buffer.cpp.o -c /home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/src/rendering/frame-buffer.cpp",
+  "file": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/src/rendering/frame-buffer.cpp",
+  "output": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/build/CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/frame-buffer.cpp.o"
+},
+{
+  "directory": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/build",
   "command": "/usr/bin/clang++ -DRESOURCE_DIR=\\\"/home/devpc/EXTRAS/Projects/c++/terrain-retry/assets/\\\" -DSPDLOG_COMPILED_LIB -DTR_DEBUG -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glad/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glfw/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/imgui -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/spdlog/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/stb_image/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glm -g -std=gnu++20 -fPIE @CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/index-buffer.cpp.o.modmap -o CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/index-buffer.cpp.o -c /home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/src/rendering/index-buffer.cpp",
   "file": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/src/rendering/index-buffer.cpp",
   "output": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/build/CMakeFiles/terrain-retry.dir/src/terrain-retry/src/rendering/index-buffer.cpp.o"
@@ -82,6 +88,12 @@
   "command": "/usr/bin/clang++ -DRESOURCE_DIR=\\\"/home/devpc/EXTRAS/Projects/c++/terrain-retry/assets/\\\" -DSPDLOG_COMPILED_LIB -DTR_DEBUG -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glad/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glfw/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/imgui -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/spdlog/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/stb_image/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glm -g -std=gnu++20 -fPIE @CMakeFiles/terrain-retry.dir/src/terrain-retry/src/scene.cpp.o.modmap -o CMakeFiles/terrain-retry.dir/src/terrain-retry/src/scene.cpp.o -c /home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/src/scene.cpp",
   "file": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/src/scene.cpp",
   "output": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/build/CMakeFiles/terrain-retry.dir/src/terrain-retry/src/scene.cpp.o"
+},
+{
+  "directory": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/build",
+  "command": "/usr/bin/clang++ -DRESOURCE_DIR=\\\"/home/devpc/EXTRAS/Projects/c++/terrain-retry/assets/\\\" -DSPDLOG_COMPILED_LIB -DTR_DEBUG -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glad/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glfw/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/imgui -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/spdlog/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/stb_image/include -I/home/devpc/EXTRAS/Projects/c++/terrain-retry/third-party/glm -g -std=gnu++20 -fPIE @CMakeFiles/terrain-retry.dir/src/terrain-retry/src/terrain-spawner.cpp.o.modmap -o CMakeFiles/terrain-retry.dir/src/terrain-retry/src/terrain-spawner.cpp.o -c /home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/src/terrain-spawner.cpp",
+  "file": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/src/terrain-retry/src/terrain-spawner.cpp",
+  "output": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/build/CMakeFiles/terrain-retry.dir/src/terrain-retry/src/terrain-spawner.cpp.o"
 },
 {
   "directory": "/home/devpc/EXTRAS/Projects/c++/terrain-retry/build",

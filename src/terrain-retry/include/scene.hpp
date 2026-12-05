@@ -1,14 +1,14 @@
 #pragma once
 
+#include "managers/imgui-manager.hpp"
+#include "rendering/frame-buffer.hpp"
+#include "terrain-spawner.hpp"
+
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 
-#include "managers/imgui-manager.hpp"
-#include "terrain.hpp"
-
 namespace TR
 {
-
 	class Scene
 	{
 	public:
@@ -17,7 +17,21 @@ namespace TR
 
 		void Run();
 
+		static Scene& GetInstance()
+		{
+			static Scene scene;
+			return scene;
+		}
+
+		glm::ivec2 GetFrameBufferSize() const { return mFrameBuffer.GetSize(); }
+
 	private:
+		Scene() = default;
+		~Scene() = default;
+
+		Scene( const Scene& ) = delete;
+		Scene& operator=( const Scene& ) = delete;
+
 		void Update();
 		void Render();
 		void RenderImGui();
@@ -27,8 +41,11 @@ namespace TR
 	private:
 		GLFWwindow* mWindow;
 
+		FrameBuffer mFrameBuffer{};
+
+		Renderer mRenderer{};
 		ImGuiManager mImGuiManager{};
 
-		Terrain mTerrain{};
+		TerrainSpawner mTerrainSpawner{};
 	};
 }

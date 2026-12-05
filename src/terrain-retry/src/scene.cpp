@@ -39,9 +39,12 @@ namespace TR
 		glDebugMessageCallback( Error::LogOpenGLError, nullptr );
 		glDebugMessageControl( GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE );
 
+		mFrameBuffer.Init( 800, 600 );
+
+		mRenderer.Init();
 		mImGuiManager.Init( mWindow );
 
-		mTerrain.Init();
+		mTerrainSpawner.Init();
 
 		return true;
 	}
@@ -56,10 +59,18 @@ namespace TR
 	{
 		while ( !glfwWindowShouldClose( mWindow ) )
 		{
+			mFrameBuffer.Bind();
+
 			glClearColor( 0.3f, 0.6f, 0.9f, 1.0f );
 			glClear( GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT );
 
 			Render();
+
+			mFrameBuffer.UnBind();
+
+			glClearColor( 0.1f, 0.3f, 0.6f, 1.0f );
+			glClear( GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT );
+
 			RenderImGui();
 
 			glfwPollEvents();
@@ -71,14 +82,23 @@ namespace TR
 
 	void Scene::Render()
 	{
-		mTerrain.Render();
+		mTerrainSpawner.Render( mRenderer );
 	}
 
 	void Scene::RenderImGui()
 	{
 		mImGuiManager.StartFrame();
 
-		mTerrain.RenderImGui();
+		if ( ImGui::Begin( "Viewport" ) )
+		{
+			auto windowSize = ImGui::GetWindowSize();
+			ImGui::Image( mFrameBuffer.GetColorTextureID(), windowSize );
+
+			mFrameBuffer.SetSize( windowSize.x, windowSize.y );
+		}
+		ImGui::End();
+
+		mTerrainSpawner.RenderImGui();
 
 		mImGuiManager.RenderFrame();
 	}

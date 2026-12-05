@@ -15,7 +15,7 @@ namespace TR
 		void Init();
 		void Destroy();
 
-		void Render( const VertexArray& va, unsigned int count, const Shader& shader );
+		void Render( const VertexArray& va, unsigned int count, const Shader& shader ) const;
 
 	private:
 	private:
