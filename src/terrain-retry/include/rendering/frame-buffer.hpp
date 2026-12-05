@@ -15,7 +15,7 @@ namespace TR
 		void Bind() const;
 		void UnBind() const;
 
-		void SetSize( unsigned int width, unsigned int height );
+		bool SetSize( unsigned int width, unsigned int height );
 		glm::ivec2 GetSize() const { return glm::ivec2{ mWidth, mHeight }; };
 
 		unsigned int GetColorTextureID() const { return mColorTextureID.GetRendererID(); }

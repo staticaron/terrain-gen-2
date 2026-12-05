@@ -1,7 +1,9 @@
 #pragma once
 
+#include "camera.hpp"
 #include "managers/imgui-manager.hpp"
 #include "rendering/frame-buffer.hpp"
+#include "rendering/uniform-buffer.hpp"
 #include "terrain-spawner.hpp"
 
 #define GLFW_INCLUDE_NONE
@@ -36,12 +38,18 @@ namespace TR
 		void Render();
 		void RenderImGui();
 
-		void RefreshNoise();
+		void UpdateTransformUniformBuffers();
+		void UpdateLightingUniformBuffers();
 
 	private:
 		GLFWwindow* mWindow;
 
+		Camera mCamera;
+
 		FrameBuffer mFrameBuffer{};
+
+		UniformBuffer mTransformUB{};
+		UniformBuffer mLightingUB{};
 
 		Renderer mRenderer{};
 		ImGuiManager mImGuiManager{};

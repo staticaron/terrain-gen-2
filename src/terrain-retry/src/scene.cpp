@@ -4,7 +4,9 @@
 #include "logger.hpp"
 #include "managers/imgui-manager.hpp"
 
+#define GLM_ENABLE_EXPERIMENTAL
 #include <glad/glad.h>
+#include <glm/gtx/euler_angles.hpp>
 #include <imgui.h>
 
 namespace TR
@@ -39,6 +41,8 @@ namespace TR
 		glDebugMessageCallback( Error::LogOpenGLError, nullptr );
 		glDebugMessageControl( GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE );
 
+		mCamera.Init();
+
 		mFrameBuffer.Init( 800, 600 );
 
 		mRenderer.Init();
@@ -59,6 +63,8 @@ namespace TR
 	{
 		while ( !glfwWindowShouldClose( mWindow ) )
 		{
+			Update();
+
 			mFrameBuffer.Bind();
 
 			glClearColor( 0.3f, 0.6f, 0.9f, 1.0f );
@@ -78,7 +84,11 @@ namespace TR
 		}
 	}
 
-	void Scene::Update() {}
+	void Scene::Update()
+	{
+		UpdateTransformUniformBuffers();
+		UpdateLightingUniformBuffers();
+	}
 
 	void Scene::Render()
 	{
@@ -94,13 +104,30 @@ namespace TR
 			auto windowSize = ImGui::GetWindowSize();
 			ImGui::Image( mFrameBuffer.GetColorTextureID(), windowSize );
 
-			mFrameBuffer.SetSize( windowSize.x, windowSize.y );
+			auto framebufferChanged = mFrameBuffer.SetSize( windowSize.x, windowSize.y );
+			if ( framebufferChanged )
+			{
+				glViewport( 0, 0, windowSize.x, windowSize.y );
+				UpdateTransformUniformBuffers();
+			}
 		}
 		ImGui::End();
 
+		mCamera.RenderImGui();
 		mTerrainSpawner.RenderImGui();
 
 		mImGuiManager.RenderFrame();
 	}
 
+	void Scene::UpdateTransformUniformBuffers()
+	{
+		auto viewMtx = mCamera.GetViewMatrix();
+		auto projMtx = mCamera.GetProjMatrix();
+		glm::mat4 transformationMtx[] = { viewMtx, projMtx };
+
+		mTransformUB.Init( &transformationMtx, sizeof( glm::mat4 ) * 2 );
+		mTransformUB.Bind( 0 );
+	}
+
+	void Scene::UpdateLightingUniformBuffers() {}
 }

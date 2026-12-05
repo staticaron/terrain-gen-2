@@ -1,7 +1,5 @@
 #include "terrain-spawner.hpp"
 
-#include "scene.hpp"
-
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/euler_angles.hpp>
 #include <imgui.h>
@@ -45,6 +43,8 @@ namespace TR
 
 	void TerrainSpawner::Update()
 	{
+		PrepareUniformBuffers();
+
 		for ( auto terrain : mTerrains )
 			terrain.Update();
 	}
@@ -57,16 +57,6 @@ namespace TR
 
 	void TerrainSpawner::RenderImGui()
 	{
-		bool camera{ false };
-		if ( ImGui::Begin( "Camera Properties" ) )
-		{
-			camera = ImGui::DragFloat3( "Position", &mCameraPosition[ 0 ] ) || camera;
-			camera = ImGui::DragFloat3( "Rotation", &mCameraRotation[ 0 ] ) || camera;
-			camera = ImGui::DragFloat3( "Scale", &mCameraScale[ 0 ] ) || camera;
-		}
-		ImGui::End();
-		if ( camera ) PrepareUniformBuffers();
-
 		bool moved{ false }, changed{ false }, lighting{ false };
 		if ( ImGui::Begin( "Texture Properties" ) )
 		{
@@ -105,23 +95,6 @@ namespace TR
 
 	void TerrainSpawner::PrepareUniformBuffers()
 	{
-		auto frameBufferSize = Scene::GetInstance().GetFrameBufferSize();
-		/*
-		float aspectRatio = float( frameBufferSize.x ) / frameBufferSize.y;
-		glm::mat4 projMtx = glm::perspective( glm::radians( 90.0f ), aspectRatio, 1.0f, 100000.0f );
-		*/
-
-		glm::mat4 projMtx = glm::ortho( frameBufferSize.x * -0.5f, frameBufferSize.x * 0.5f, frameBufferSize.y * -0.5f, frameBufferSize.y * 0.5f );
-
-		glm::mat4 viewScaleMtx = glm::scale( glm::mat4{ 1.0f }, mCameraScale );
-		glm::mat4 viewRotationMtx = glm::eulerAngleXYZ( mCameraRotation.x, mCameraRotation.y, mCameraRotation.z );
-		glm::mat4 viewTranlateMtx = glm::translate( glm::mat4{ 1.0f }, mCameraPosition );
-		glm::mat4 viewMtx = viewTranlateMtx * viewRotationMtx * viewScaleMtx;
-
-		glm::mat4 transformationMtx[] = { viewMtx, projMtx };
-		mTransformUB.Init( &transformationMtx, sizeof( glm::mat4 ) * 2 );
-		mTransformUB.Bind( 0 );
-
 		// Lighting Uniform Buffer
 		float* lightingData = ( float* )alloca( sizeof( float ) * 9 );
 		std::memcpy( lightingData, glm::value_ptr( mLightingProperties.Color ), sizeof( glm::vec4 ) );

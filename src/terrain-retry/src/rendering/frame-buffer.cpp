@@ -51,9 +51,15 @@ namespace TR
 		glBindFramebuffer( GL_FRAMEBUFFER, 0 );
 	}
 
-	void FrameBuffer::SetSize( unsigned int width, unsigned int height )
+	bool FrameBuffer::SetSize( unsigned int width, unsigned int height )
 	{
-		if ( width != mWidth || height != mHeight ) Resize( width, height );
+		if ( width != mWidth || height != mHeight )
+		{
+			Resize( width, height );
+			return true;
+		}
+
+		return false;
 	}
 
 	void FrameBuffer::Resize( unsigned int width, unsigned int height )

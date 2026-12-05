@@ -1,0 +1,30 @@
+#pragma once
+
+#include <glm/glm.hpp>
+
+namespace TR
+{
+	class Camera
+	{
+	public:
+		void Init();
+		void Destroy();
+
+		void Update();
+		void Render();
+		void RenderImGui();
+
+		glm::mat4 GetViewMatrix() const;
+		glm::mat4 GetProjMatrix() const;
+
+		glm::mat4 GetViewProjMatrix() const;
+
+		glm::mat4 GetMVPMatrix( const glm::mat4& modelMtx ) const;
+
+	private:
+	private:
+		glm::vec3 mPosition{ -4000.0f, 0.0f, -30000.0f };
+		glm::vec3 mRotation{ 0.0f };
+		glm::vec3 mScale{ 1.0f };
+	};
+}

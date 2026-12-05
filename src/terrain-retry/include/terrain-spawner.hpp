@@ -32,9 +32,5 @@ namespace TR
 		glm::vec3 mTerrainPosition{};
 		glm::vec3 mTerrainRotation{};
 		glm::vec3 mTerrainScale{ 1.0f };
-
-		glm::vec3 mCameraPosition{ -5000.0f, 0.0f, -15000.0f };
-		glm::vec3 mCameraRotation{ .76f, 0.0f, 0.0f };
-		glm::vec3 mCameraScale{ 1.0f };
 	};
 }
