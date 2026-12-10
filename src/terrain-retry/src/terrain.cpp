@@ -14,6 +14,8 @@
 
 namespace TR
 {
+	static unsigned int TerrainCounter = 0;
+
 	void Terrain::Init( const TerrainProperties& properties )
 	{
 		mTerrainProperties = properties;
@@ -66,10 +68,55 @@ namespace TR
 
 	void Terrain::Render( const Renderer& renderer, const LightingProperties& lightingProperties )
 	{
+		glm::mat4 translationMtx = glm::translate( glm::mat4{ 1.0f }, mTerrainPosition );
+		glm::mat4 rotationMtx = glm::eulerAngleXYZ( mTerrainRotation.x, mTerrainRotation.y, mTerrainRotation.z );
+		glm::mat4 scaleMtx = glm::scale( glm::mat4{ 1.0f }, mTerrainScale );
+		glm::mat4 modelMtx = translationMtx * rotationMtx * scaleMtx;
+		mShader.SetUniform( "uModelMtx", modelMtx );
+
 		renderer.Render( mVertexArray, mTerrainProperties.mGridW * mTerrainProperties.mGridH * 6, mShader );
 	}
 
-	void Terrain::RenderImGui() {}
+	void Terrain::RenderImGui()
+	{
+		unsigned int terrainIdentifier = TerrainCounter++ % 2;
+
+		ImGui::PushID( std::to_string( terrainIdentifier ).c_str() );
+		std::string terrainName = "Terrain - " + std::to_string( terrainIdentifier );
+
+		ImGui::Begin( terrainName.c_str() );
+
+		ImGui::SeparatorText( "Transform - " );
+		ImGui::DragFloat3( "Position", &mTerrainPosition[ 0 ] );
+		ImGui::DragFloat3( "Rotation", &mTerrainRotation[ 0 ] );
+		ImGui::DragFloat3( "Scale", &mTerrainScale[ 0 ] );
+
+		bool moved{ false }, changed{ false }, lighting{ false };
+		ImGui::SeparatorText( "Texture Properties" );
+		changed = ImGui::DragScalar( "Image Width", ImGuiDataType_U32, &mTerrainProperties.mGridW ) || changed;
+		changed = ImGui::DragScalar( "Image Height", ImGuiDataType_U32, &mTerrainProperties.mGridH ) || changed;
+
+		ImGui::SeparatorText( "Noise Properties" );
+		changed = ImGui::DragScalar( "Octaves", ImGuiDataType_U32, &mTerrainProperties.mOctaves ) || changed;
+		changed = ImGui::DragFloat( "Frequency", &mTerrainProperties.mFrequency ) || changed;
+		changed = ImGui::DragFloat( "Lacunarity", &mTerrainProperties.mLacunarity ) || changed;
+		changed = ImGui::DragFloat( "Gain", &mTerrainProperties.mGain ) || changed;
+		changed = ImGui::DragFloat( "Max Height", &mTerrainProperties.mMaxHeight ) || changed;
+		changed = ImGui::DragFloat( "Offset X", &mTerrainProperties.mXOffset ) || changed;
+		changed = ImGui::DragFloat( "Offset Y", &mTerrainProperties.mYOffset ) || changed;
+		changed = ImGui::DragFloat( "Zoom", &mTerrainProperties.mZoom ) || changed;
+
+		if ( changed )
+		{
+			UpdateTerrainProperties( mTerrainProperties );
+			RefreshNoise();
+			RefreshPoints();
+		}
+
+		ImGui::End();
+
+		ImGui::PopID();
+	}
 
 	void Terrain::RefreshNoise()
 	{
@@ -82,6 +129,7 @@ namespace TR
 		mNoiseGenerator.SetUniform<unsigned int>( "uGridH", mTerrainProperties.mGridH + 1 );
 
 		mNoiseGenerator.SetUniform<unsigned int>( "uOctaves", mTerrainProperties.mOctaves );
+
 		mNoiseGenerator.SetUniform<float>( "uFrequency", mTerrainProperties.mFrequency );
 		mNoiseGenerator.SetUniform<float>( "uLacunarity", mTerrainProperties.mLacunarity );
 		mNoiseGenerator.SetUniform<float>( "uGain", mTerrainProperties.mGain );
@@ -101,7 +149,8 @@ namespace TR
 		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridX", mTerrainProperties.mGridW );
 		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridY", mTerrainProperties.mGridH );
 
-		mTerrainPointGenerator.SetUniform<glm::vec3>( "uTerrainSize", glm::vec3{ 100.0f, mTerrainProperties.mMaxHeight, 100.0f } );
+		mTerrainPointGenerator.SetUniform<float>( "uTerrainMaxHeight", mTerrainProperties.mMaxHeight );
+		mTerrainPointGenerator.SetUniform<glm::vec3>( "uTerrainSize", mTerrainProperties.mTerrainSize );
 
 		mTerrainPointGenerator.Dispatch( mTerrainProperties.mGridW, mTerrainProperties.mGridH, 1 );
 	}

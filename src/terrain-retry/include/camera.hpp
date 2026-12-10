@@ -23,8 +23,8 @@ namespace TR
 
 	private:
 	private:
-		glm::vec3 mPosition{ -4000.0f, 0.0f, -30000.0f };
-		glm::vec3 mRotation{ 0.0f };
+		glm::vec3 mPosition{ -50.0f, -30.0f, -200.0f };
+		glm::vec3 mRotation{ -0.55f, 0.0f, 0.0f };
 		glm::vec3 mScale{ 1.0f };
 	};
 }

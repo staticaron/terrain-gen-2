@@ -7,5 +7,3 @@ set non-stop off
 set listsize 30
 set prompt => 
 break Error.hpp:19
-run
-y

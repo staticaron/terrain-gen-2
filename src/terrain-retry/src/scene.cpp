@@ -21,6 +21,10 @@ namespace TR
 			return false;
 		}
 
+		int count;
+		auto monitor = glfwGetMonitors( &count );
+		auto videoMode = glfwGetVideoMode( monitor[ 0 ] );
+
 		mWindow = glfwCreateWindow( 800, 600, "Terrain Retry", nullptr, nullptr );
 		if ( mWindow == nullptr )
 		{
@@ -28,6 +32,7 @@ namespace TR
 			return false;
 		}
 
+		glfwMaximizeWindow( mWindow );
 		glfwMakeContextCurrent( mWindow );
 
 		if ( !gladLoadGL() )

@@ -29,6 +29,8 @@ namespace TR
 		float mYOffset{ 0.0f };
 
 		float mZoom{ 2.0f };
+
+		glm::vec3 mTerrainSize{ 1.0f };
 	};
 
 	class Terrain
@@ -46,6 +48,8 @@ namespace TR
 		void RefreshNoise();
 		void RefreshPoints();
 
+		void SetPosition( const glm::vec3& position ) { mTerrainPosition = position; }
+
 	private:
 		ComputeShader mTerrainPointGenerator{};
 		ShaderStorageBuffer mTerrainPointStorage{};
@@ -59,7 +63,8 @@ namespace TR
 		VertexArray mVertexArray{};
 		Shader mShader{};
 
-		glm::vec3 mTerrainPosition{};
-		glm::vec3 mTerrainRotation{};
+		glm::vec3 mTerrainPosition{ 0.0f };
+		glm::vec3 mTerrainRotation{ 0.0f };
+		glm::vec3 mTerrainScale{ 1.0f };
 	};
 }

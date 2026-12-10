@@ -1,5 +1,7 @@
 #include "terrain-spawner.hpp"
 
+#include "logger.hpp"
+
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/euler_angles.hpp>
 #include <imgui.h>
@@ -26,18 +28,23 @@ namespace TR
 			properties.mFrequency = 1.0f;
 			properties.mLacunarity = 2.0f;
 			properties.mGain = 0.4f;
-			properties.mMaxHeight = 15000.0f;
-			properties.mXOffset = 0.0f;
+			properties.mMaxHeight = 100.0f;
+			properties.mXOffset = x * 2;
 			properties.mYOffset = 0.0f;
 			properties.mZoom = 2.0f;
 
+			properties.mTerrainSize = { 1.0f, 1.0f, 1.0f };
+
 			terrain.Init( properties );
+			terrain.SetPosition( { x * properties.mTerrainSize.x * properties.mGridW, 0.0f, 0.0f } );
+
+			INFO( "Terrain Rendering at {}, {}, {}", x * properties.mTerrainSize.x * properties.mGridW, 0.0f, 0.0f );
 		}
 	}
 
 	void TerrainSpawner::Destroy()
 	{
-		for ( auto terrain : mTerrains )
+		for ( auto& terrain : mTerrains )
 			terrain.Destroy();
 	}
 
@@ -45,52 +52,25 @@ namespace TR
 	{
 		PrepareUniformBuffers();
 
-		for ( auto terrain : mTerrains )
+		for ( auto& terrain : mTerrains )
 			terrain.Update();
 	}
 
 	void TerrainSpawner::Render( const Renderer& renderer )
 	{
-		for ( auto terrain : mTerrains )
+		for ( auto& terrain : mTerrains )
 			terrain.Render( renderer, mLightingProperties );
 	}
 
 	void TerrainSpawner::RenderImGui()
 	{
-		bool moved{ false }, changed{ false }, lighting{ false };
-		if ( ImGui::Begin( "Texture Properties" ) )
-		{
-			ImGui::SeparatorText( "Image Properties" );
-			changed = ImGui::DragScalar( "Image Width", ImGuiDataType_U32, &mTerrainProperties.mGridW ) || changed;
-			changed = ImGui::DragScalar( "Image Height", ImGuiDataType_U32, &mTerrainProperties.mGridH ) || changed;
+		ImGui::SeparatorText( "Lighting" );
+		ImGui::DragFloat3( "Direction", &mLightingProperties.Direction[ 0 ] );
+		ImGui::ColorEdit4( "Color", &mLightingProperties.Color[ 0 ] );
+		ImGui::DragFloat( "Intesity", &mLightingProperties.Intensity );
 
-			ImGui::SeparatorText( "Noise Properties" );
-			changed = ImGui::DragScalar( "Octaves", ImGuiDataType_U32, &mTerrainProperties.mOctaves ) || changed;
-			changed = ImGui::DragFloat( "Frequency", &mTerrainProperties.mFrequency ) || changed;
-			changed = ImGui::DragFloat( "Lacunarity", &mTerrainProperties.mLacunarity ) || changed;
-			changed = ImGui::DragFloat( "Gain", &mTerrainProperties.mGain ) || changed;
-			changed = ImGui::DragFloat( "Max Height", &mTerrainProperties.mMaxHeight ) || changed;
-			changed = ImGui::DragFloat( "Offset X", &mTerrainProperties.mXOffset ) || changed;
-			changed = ImGui::DragFloat( "Offset Y", &mTerrainProperties.mYOffset ) || changed;
-			changed = ImGui::DragFloat( "Zoom", &mTerrainProperties.mZoom ) || changed;
-
-			ImGui::SeparatorText( "Lighting" );
-			ImGui::DragFloat3( "Direction", &mLightingProperties.Direction[ 0 ] );
-			ImGui::ColorEdit4( "Color", &mLightingProperties.Color[ 0 ] );
-			ImGui::DragFloat( "Intesity", &mLightingProperties.Intensity );
-		}
-		ImGui::End();
-
-		for ( auto terrain : mTerrains )
-		{
-			if ( changed )
-			{
-				terrain.UpdateTerrainProperties( mTerrainProperties );
-
-				terrain.RefreshNoise();
-				terrain.RefreshPoints();
-			}
-		}
+		for ( auto& terrain : mTerrains )
+			terrain.RenderImGui();
 	}
 
 	void TerrainSpawner::PrepareUniformBuffers()

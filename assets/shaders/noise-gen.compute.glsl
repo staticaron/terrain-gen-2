@@ -6,8 +6,6 @@ layout(rgba8, binding = 0) uniform writeonly image2D imgOutput;
 uniform uint uGridW;
 uniform uint uGridH;
 
-uniform float uMaxHeight;
-
 uniform uint uOctaves;
 uniform float uFrequency;
 uniform float uAmplitude;

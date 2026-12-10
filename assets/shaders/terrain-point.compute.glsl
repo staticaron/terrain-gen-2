@@ -18,6 +18,7 @@ uniform uint uGridX;
 uniform uint uGridY;
 
 uniform vec3 uTerrainSize;
+uniform float uTerrainMaxHeight;
 
 void main()
 {
@@ -37,10 +38,10 @@ void main()
     float terrainHeight3 = imageLoad(noiseTex, ivec2(x, y + 1)).x;
     // clang-format on
 
-    point[vertexStartLocation + 0] = vec4(x * uTerrainSize.x, terrainHeight0 * uTerrainSize.y, y * uTerrainSize.z, 1.0f);
-    point[vertexStartLocation + 1] = vec4(x * uTerrainSize.x + uTerrainSize.x, terrainHeight1 * uTerrainSize.y, y * uTerrainSize.z, 1.0f);
-    point[vertexStartLocation + 2] = vec4(x * uTerrainSize.x + uTerrainSize.x, terrainHeight2 * uTerrainSize.y, y * uTerrainSize.z + uTerrainSize.z, 1.0f);
-    point[vertexStartLocation + 3] = vec4(x * uTerrainSize.x, terrainHeight3 * uTerrainSize.y, y * uTerrainSize.z + uTerrainSize.z, 1.0f);
+    point[vertexStartLocation + 0] = vec4(x * uTerrainSize.x, terrainHeight0 * uTerrainSize.y * uTerrainMaxHeight, y * uTerrainSize.z, 1.0f);
+    point[vertexStartLocation + 1] = vec4(x * uTerrainSize.x + uTerrainSize.x, terrainHeight1 * uTerrainSize.y * uTerrainMaxHeight, y * uTerrainSize.z, 1.0f);
+    point[vertexStartLocation + 2] = vec4(x * uTerrainSize.x + uTerrainSize.x, terrainHeight2 * uTerrainSize.y * uTerrainMaxHeight, y * uTerrainSize.z + uTerrainSize.z, 1.0f);
+    point[vertexStartLocation + 3] = vec4(x * uTerrainSize.x, terrainHeight3 * uTerrainSize.y * uTerrainMaxHeight, y * uTerrainSize.z + uTerrainSize.z, 1.0f);
 
     uint indicesStartLocation = cellIndex * 6;
 

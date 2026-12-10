@@ -22,8 +22,6 @@ namespace TR
 	private:
 		std::vector<Terrain> mTerrains{};
 
-		TerrainProperties mTerrainProperties{};
-
 		UniformBuffer mTransformUB{};
 		UniformBuffer mLightingUB{};
 
