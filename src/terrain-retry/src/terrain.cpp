@@ -41,7 +41,10 @@ namespace TR
 		//
 		mVertexArray.Init();
 
-		mShader.Init( RESOURCE_DIR "shaders/terrain.vert.glsl", RESOURCE_DIR "shaders/terrain.frag.glsl" );
+		ShaderLocations shaderLocations;
+		shaderLocations.VertexShader = RESOURCE_DIR "shaders/terrain.vert.glsl";
+		shaderLocations.FragmentShader = RESOURCE_DIR "shaders/terrain.frag.glsl";
+		mShader.Init( shaderLocations );
 		mShader.SetUniform<glm::mat4>( "uModel", glm::mat4{ 1.0f } );
 
 		mVertexArray.AttachVertexBuffer( mTerrainPointStorage.GetRendererID(), 0, mTerrainPointStorage.GetStride() );

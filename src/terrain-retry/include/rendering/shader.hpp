@@ -10,10 +10,18 @@
 
 namespace TR
 {
+	struct ShaderLocations
+	{
+		std::filesystem::path VertexShader;
+		std::filesystem::path TesellationControlShader;
+		std::filesystem::path TesellationEvalutionShader;
+		std::filesystem::path FragmentShader;
+	};
+
 	class Shader
 	{
 	public:
-		void Init( const std::filesystem::path& vertPath, const std::filesystem::path& fragPath );
+		void Init( const ShaderLocations& shaderLocations );
 		void Destroy();
 
 		void Bind() const;

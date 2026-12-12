@@ -7,17 +7,36 @@
 
 namespace TR
 {
-	void Shader::Init( const std::filesystem::path& vertPath, const std::filesystem::path& fragPath )
+	void Shader::Init( const ShaderLocations& shaderLocations )
 	{
 		mRendererID = glCreateProgram();
 
-		auto vertexShader = CreateShader( vertPath, GL_VERTEX_SHADER );
-		auto fragmentShader = CreateShader( fragPath, GL_FRAGMENT_SHADER );
+		int vertexShader{ -1 }, fragmentShader{ -1 }, tessEvaluationShader{ -1 }, tessControlShader{ -1 };
 
-		glAttachShader( mRendererID, vertexShader );
-		glAttachShader( mRendererID, fragmentShader );
+		if ( shaderLocations.VertexShader != "" )
+		{
+			vertexShader = CreateShader( shaderLocations.VertexShader, GL_VERTEX_SHADER );
+			glAttachShader( mRendererID, vertexShader );
+		}
 
-		// Link Shaders into the Program
+		if ( shaderLocations.FragmentShader != "" )
+		{
+			fragmentShader = CreateShader( shaderLocations.FragmentShader, GL_FRAGMENT_SHADER );
+			glAttachShader( mRendererID, fragmentShader );
+		}
+
+		if ( shaderLocations.TesellationControlShader != "" )
+		{
+			tessControlShader = CreateShader( shaderLocations.TesellationControlShader, GL_TESS_CONTROL_SHADER );
+			glAttachShader( mRendererID, tessControlShader );
+		}
+
+		if ( shaderLocations.TesellationEvalutionShader != "" )
+		{
+			tessEvaluationShader = CreateShader( shaderLocations.TesellationEvalutionShader, GL_TESS_EVALUATION_SHADER );
+			glAttachShader( mRendererID, tessEvaluationShader );
+		}
+
 		glLinkProgram( mRendererID );
 		auto programLinked = 0;
 		glGetProgramiv( mRendererID, GL_LINK_STATUS, &programLinked );
@@ -29,7 +48,7 @@ namespace TR
 			char* msg = static_cast<char*>( alloca( sizeof( char ) * length ) );
 			glGetProgramInfoLog( mRendererID, length, &length, msg );
 
-			ERROR( "Failed to link program @ {}\n : {}", vertPath.c_str(), msg );
+			ERROR( "Failed to link program @ {}\n : {}", shaderLocations.VertexShader.c_str(), msg );
 			return;
 		}
 
@@ -45,12 +64,14 @@ namespace TR
 			char* msg = static_cast<char*>( alloca( sizeof( char ) * length ) );
 			glGetProgramInfoLog( mRendererID, length, &length, msg );
 
-			ERROR( "Failed to validate program @ {}\n : {}", vertPath.c_str(), msg );
+			ERROR( "Failed to validate program @ {}\n : {}", shaderLocations.VertexShader.c_str(), msg );
 			return;
 		}
 
-		glDeleteShader( vertexShader );
-		glDeleteShader( fragmentShader );
+		if ( vertexShader != -1 ) glDeleteShader( vertexShader );
+		if ( vertexShader != -1 ) glDeleteShader( fragmentShader );
+		if ( tessControlShader != -1 ) glDeleteShader( tessControlShader );
+		if ( tessEvaluationShader != -1 ) glDeleteShader( tessEvaluationShader );
 	}
 
 	void Shader::Destroy()
