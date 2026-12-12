@@ -9,7 +9,9 @@ layout(std140, binding = 1) uniform LightingData
     float lightIntensity;
 };
 
+in vec4 vColor;
+
 void main()
 {
-    color = vec4(1.0);
+    color = vColor;
 }

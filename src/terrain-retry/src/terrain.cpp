@@ -24,7 +24,7 @@ namespace TR
 		//
 		//
 		mNoiseGenerator.Init( RESOURCE_DIR "shaders/noise-gen.compute.glsl" );
-		mNoiseStorageTexture.Create( mTerrainProperties.mGridW + 1, mTerrainProperties.mGridH + 1, nullptr );
+		mNoiseStorageTexture.Create( mTerrainProperties.mNoiseWidth + 1, mTerrainProperties.mNoiseHeight + 1, nullptr );
 
 		RefreshNoise();
 
@@ -35,8 +35,8 @@ namespace TR
 
 		// 4  * float * 4   * 100 = 4 * 4 * 100 = 1600
 		// 6 * unsigned int * 100 = 6 * 4 * 100 = 2000
-		mTerrainPointStorage.Init( nullptr, mTerrainProperties.mGridW * mTerrainProperties.mGridH * 4, sizeof( Vertex ) );
-		mTerrainIndicesStorage.Init( nullptr, mTerrainProperties.mGridW * mTerrainProperties.mGridH * 6, sizeof( unsigned ) );
+		mTerrainPointStorage.Init( nullptr, mTerrainProperties.mTerrainWidth * mTerrainProperties.mTerrainHeight * 4, sizeof( Vertex ) );
+		mTerrainIndicesStorage.Init( nullptr, mTerrainProperties.mTerrainWidth * mTerrainProperties.mTerrainHeight * 6, sizeof( unsigned ) );
 
 		RefreshPoints();
 
@@ -49,6 +49,7 @@ namespace TR
 		mVertexArray.AttachIndexBuffer( mTerrainIndicesStorage.GetRendererID() );
 
 		mVertexArray.EnableAttrib( GL_FLOAT, 4, 0, 0, 0 );
+		mVertexArray.EnableAttrib( GL_FLOAT, 4, 1, 0, offsetof( Vertex, Color ) );
 	}
 
 	void Terrain::Destroy()
@@ -74,12 +75,12 @@ namespace TR
 		glm::mat4 modelMtx = translationMtx * rotationMtx * scaleMtx;
 		mShader.SetUniform( "uModelMtx", modelMtx );
 
-		renderer.Render( mVertexArray, mTerrainProperties.mGridW * mTerrainProperties.mGridH * 6, mShader );
+		renderer.Render( mVertexArray, mTerrainProperties.mTerrainWidth * mTerrainProperties.mTerrainHeight * 6, mShader );
 	}
 
 	void Terrain::RenderImGui()
 	{
-		unsigned int terrainIdentifier = TerrainCounter++ % 2;
+		unsigned int terrainIdentifier = TerrainCounter++ % 9;
 
 		ImGui::PushID( std::to_string( terrainIdentifier ).c_str() );
 		std::string terrainName = "Terrain - " + std::to_string( terrainIdentifier );
@@ -93,8 +94,8 @@ namespace TR
 
 		bool moved{ false }, changed{ false }, lighting{ false };
 		ImGui::SeparatorText( "Texture Properties" );
-		changed = ImGui::DragScalar( "Image Width", ImGuiDataType_U32, &mTerrainProperties.mGridW ) || changed;
-		changed = ImGui::DragScalar( "Image Height", ImGuiDataType_U32, &mTerrainProperties.mGridH ) || changed;
+		changed = ImGui::DragScalar( "Image Width", ImGuiDataType_U32, &mTerrainProperties.mNoiseWidth ) || changed;
+		changed = ImGui::DragScalar( "Image Height", ImGuiDataType_U32, &mTerrainProperties.mNoiseHeight ) || changed;
 
 		ImGui::SeparatorText( "Noise Properties" );
 		changed = ImGui::DragScalar( "Octaves", ImGuiDataType_U32, &mTerrainProperties.mOctaves ) || changed;
@@ -121,12 +122,12 @@ namespace TR
 	void Terrain::RefreshNoise()
 	{
 		mNoiseStorageTexture.Destroy();
-		mNoiseStorageTexture.Create( mTerrainProperties.mGridW + 1, mTerrainProperties.mGridH + 1 );
+		mNoiseStorageTexture.Create( mTerrainProperties.mNoiseWidth + 1, mTerrainProperties.mNoiseHeight + 1 );
 
 		mNoiseStorageTexture.BindAsImage( 0 );
 
-		mNoiseGenerator.SetUniform<unsigned int>( "uGridW", mTerrainProperties.mGridW + 1 );
-		mNoiseGenerator.SetUniform<unsigned int>( "uGridH", mTerrainProperties.mGridH + 1 );
+		mNoiseGenerator.SetUniform<unsigned int>( "uGridW", mTerrainProperties.mNoiseWidth + 1 );
+		mNoiseGenerator.SetUniform<unsigned int>( "uGridH", mTerrainProperties.mNoiseHeight + 1 );
 
 		mNoiseGenerator.SetUniform<unsigned int>( "uOctaves", mTerrainProperties.mOctaves );
 
@@ -137,7 +138,7 @@ namespace TR
 		mNoiseGenerator.SetUniform<float>( "uYOffset", mTerrainProperties.mYOffset );
 		mNoiseGenerator.SetUniform<float>( "uZoom", mTerrainProperties.mZoom );
 
-		mNoiseGenerator.Dispatch( mTerrainProperties.mGridW + 1, mTerrainProperties.mGridH + 1, 1 );
+		mNoiseGenerator.Dispatch( mTerrainProperties.mNoiseWidth + 1, mTerrainProperties.mNoiseHeight + 1, 1 );
 	}
 
 	void Terrain::RefreshPoints()
@@ -146,12 +147,12 @@ namespace TR
 		mTerrainIndicesStorage.Bind( 1 );
 		mNoiseStorageTexture.BindAsImage( 0 );
 
-		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridX", mTerrainProperties.mGridW );
-		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridY", mTerrainProperties.mGridH );
+		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridX", mTerrainProperties.mTerrainWidth );
+		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridY", mTerrainProperties.mTerrainHeight );
 
 		mTerrainPointGenerator.SetUniform<float>( "uTerrainMaxHeight", mTerrainProperties.mMaxHeight );
 		mTerrainPointGenerator.SetUniform<glm::vec3>( "uTerrainSize", mTerrainProperties.mTerrainSize );
 
-		mTerrainPointGenerator.Dispatch( mTerrainProperties.mGridW, mTerrainProperties.mGridH, 1 );
+		mTerrainPointGenerator.Dispatch( mTerrainProperties.mTerrainWidth, mTerrainProperties.mTerrainHeight, 1 );
 	}
 }

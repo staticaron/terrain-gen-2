@@ -91,7 +91,6 @@ namespace TR
 			return -1;
 		}
 
-		INFO( "Shader Compiled Successfully @ {}", filepath.c_str() );
 		return shader;
 	}
 

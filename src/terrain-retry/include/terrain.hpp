@@ -16,7 +16,8 @@ namespace TR
 {
 	struct TerrainProperties
 	{
-		unsigned int mGridW{ 100 }, mGridH{ 100 };
+		unsigned int mTerrainWidth{ 100 }, mTerrainHeight{ 100 };
+		unsigned int mNoiseWidth{ 100 }, mNoiseHeight{ 100 };
 
 		unsigned int mOctaves{ 8 };
 		float mFrequency{ 1.0f };

@@ -1,7 +1,5 @@
 #include "terrain-spawner.hpp"
 
-#include "logger.hpp"
-
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/euler_angles.hpp>
 #include <imgui.h>
@@ -12,34 +10,36 @@ namespace TR
 	{
 		PrepareUniformBuffers();
 
-		mTerrains.reserve( 2 );
+		mTerrains.reserve( 9 );
 
-		for ( int x{ 0 }; x < mTerrains.capacity(); x++ )
-		{
-			mTerrains.push_back( {} );
-			Terrain& terrain = mTerrains[ x ];
+		for ( int y{ 0 }; y < 3; y++ )
+			for ( int x{ 0 }; x < 3; x++ )
+			{
+				mTerrains.push_back( {} );
+				Terrain& terrain = mTerrains.back();
 
-			TerrainProperties properties;
+				TerrainProperties properties;
 
-			properties.mGridW = 100;
-			properties.mGridH = 100;
+				properties.mNoiseWidth = 10;
+				properties.mNoiseHeight = 10;
 
-			properties.mOctaves = 8;
-			properties.mFrequency = 1.0f;
-			properties.mLacunarity = 2.0f;
-			properties.mGain = 0.4f;
-			properties.mMaxHeight = 100.0f;
-			properties.mXOffset = x * 2;
-			properties.mYOffset = 0.0f;
-			properties.mZoom = 2.0f;
+				properties.mTerrainWidth = 100;
+				properties.mTerrainHeight = 100;
 
-			properties.mTerrainSize = { 1.0f, 1.0f, 1.0f };
+				properties.mOctaves = 8;
+				properties.mFrequency = 1.0f;
+				properties.mLacunarity = 2.0f;
+				properties.mGain = 0.4f;
+				properties.mMaxHeight = 100.0f;
+				properties.mXOffset = x * 2;
+				properties.mYOffset = y * 2;
+				properties.mZoom = 2.0f;
 
-			terrain.Init( properties );
-			terrain.SetPosition( { x * properties.mTerrainSize.x * properties.mGridW, 0.0f, 0.0f } );
+				properties.mTerrainSize = { 1.0f, 1.0f, 1.0f };
 
-			INFO( "Terrain Rendering at {}, {}, {}", x * properties.mTerrainSize.x * properties.mGridW, 0.0f, 0.0f );
-		}
+				terrain.Init( properties );
+				terrain.SetPosition( { x * ( properties.mTerrainSize.x * properties.mTerrainWidth ), 0.0f, y * ( properties.mTerrainSize.y * properties.mTerrainHeight ) } );
+			}
 	}
 
 	void TerrainSpawner::Destroy()

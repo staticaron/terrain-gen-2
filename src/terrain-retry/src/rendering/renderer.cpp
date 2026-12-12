@@ -15,12 +15,13 @@ namespace TR
 		va.Bind();
 		shader.Bind();
 
+#define LINE 0
+#if LINE
 		glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
 		glDrawElements( GL_TRIANGLES, count, GL_UNSIGNED_INT, nullptr );
-
-		/*
+#else
 		glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
 		glDrawElements( GL_TRIANGLES, count, GL_UNSIGNED_INT, nullptr );
-		*/
+#endif
 	}
 }
