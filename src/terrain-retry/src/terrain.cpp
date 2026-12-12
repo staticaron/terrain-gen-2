@@ -31,32 +31,29 @@ namespace TR
 		// Generate the terrain points based on the noise texture
 		//
 		//
-		mTerrainPointGenerator.Init( RESOURCE_DIR "shaders/terrain-point.compute.glsl" );
-
-		// 4  * float * 4   * 100 = 4 * 4 * 100 = 1600
-		// 6 * unsigned int * 100 = 6 * 4 * 100 = 2000
-		mTerrainPointStorage.Init( nullptr, mTerrainProperties.mTerrainWidth * mTerrainProperties.mTerrainHeight * 4, sizeof( Vertex ) );
-		mTerrainIndicesStorage.Init( nullptr, mTerrainProperties.mTerrainWidth * mTerrainProperties.mTerrainHeight * 6, sizeof( unsigned ) );
+		mTerrainPointGenerator.Init( RESOURCE_DIR "shaders/terrain-patch.compute.glsl" );
+		mTerrainPointStorage.Init( nullptr, mTerrainProperties.mPatchCountX * mTerrainProperties.mPatchCountY * 4, sizeof( PatchVertex ) );
 
 		RefreshPoints();
 
+		// Prepare the Vertex Arrays for Rendering
+		//
+		//
 		mVertexArray.Init();
 
 		mShader.Init( RESOURCE_DIR "shaders/terrain.vert.glsl", RESOURCE_DIR "shaders/terrain.frag.glsl" );
 		mShader.SetUniform<glm::mat4>( "uModel", glm::mat4{ 1.0f } );
 
 		mVertexArray.AttachVertexBuffer( mTerrainPointStorage.GetRendererID(), 0, mTerrainPointStorage.GetStride() );
-		mVertexArray.AttachIndexBuffer( mTerrainIndicesStorage.GetRendererID() );
 
 		mVertexArray.EnableAttrib( GL_FLOAT, 4, 0, 0, 0 );
-		mVertexArray.EnableAttrib( GL_FLOAT, 4, 1, 0, offsetof( Vertex, Color ) );
+		mVertexArray.EnableAttrib( GL_FLOAT, 4, 1, 0, offsetof( PatchVertex, UV ) );
 	}
 
 	void Terrain::Destroy()
 	{
 		mTerrainPointGenerator.Destroy();
 		mTerrainPointStorage.Destroy();
-		mTerrainIndicesStorage.Destroy();
 
 		mNoiseGenerator.Destroy();
 		mNoiseStorageTexture.Destroy();
@@ -75,7 +72,7 @@ namespace TR
 		glm::mat4 modelMtx = translationMtx * rotationMtx * scaleMtx;
 		mShader.SetUniform( "uModelMtx", modelMtx );
 
-		renderer.Render( mVertexArray, mTerrainProperties.mTerrainWidth * mTerrainProperties.mTerrainHeight * 6, mShader );
+		renderer.RenderPatches( mVertexArray, mTerrainProperties.mPatchCountX * mTerrainProperties.mPatchCountY * 4, mShader );
 	}
 
 	void Terrain::RenderImGui()
@@ -144,15 +141,12 @@ namespace TR
 	void Terrain::RefreshPoints()
 	{
 		mTerrainPointStorage.Bind( 0 );
-		mTerrainIndicesStorage.Bind( 1 );
-		mNoiseStorageTexture.BindAsImage( 0 );
 
-		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridX", mTerrainProperties.mTerrainWidth );
-		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridY", mTerrainProperties.mTerrainHeight );
+		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridX", mTerrainProperties.mPatchCountX );
+		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridY", mTerrainProperties.mPatchCountY );
 
-		mTerrainPointGenerator.SetUniform<float>( "uTerrainMaxHeight", mTerrainProperties.mMaxHeight );
 		mTerrainPointGenerator.SetUniform<glm::vec3>( "uTerrainSize", mTerrainProperties.mTerrainSize );
 
-		mTerrainPointGenerator.Dispatch( mTerrainProperties.mTerrainWidth, mTerrainProperties.mTerrainHeight, 1 );
+		mTerrainPointGenerator.Dispatch( mTerrainProperties.mPatchCountX, mTerrainProperties.mPatchCountY, 1 );
 	}
 }

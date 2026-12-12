@@ -28,7 +28,8 @@ namespace TR
 			char* msg = static_cast<char*>( alloca( sizeof( char ) * length ) );
 			glGetShaderInfoLog( computeShader, length, &length, msg );
 
-			ERROR( "Failed to compile shader : {}", msg );
+			ERROR( "Failed to compile shader @ {}", filepath.c_str() );
+			ERROR( "Message {}", msg );
 			return;
 		}
 

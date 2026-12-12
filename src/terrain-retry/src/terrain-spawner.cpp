@@ -23,8 +23,8 @@ namespace TR
 				properties.mNoiseWidth = 10;
 				properties.mNoiseHeight = 10;
 
-				properties.mTerrainWidth = 100;
-				properties.mTerrainHeight = 100;
+				properties.mPatchCountX = 3;
+				properties.mPatchCountY = 3;
 
 				properties.mOctaves = 8;
 				properties.mFrequency = 1.0f;
@@ -35,10 +35,10 @@ namespace TR
 				properties.mYOffset = y * 2;
 				properties.mZoom = 2.0f;
 
-				properties.mTerrainSize = { 1.0f, 1.0f, 1.0f };
+				properties.mTerrainSize = { 10.0f, 10.0f, 10.0f };
 
 				terrain.Init( properties );
-				terrain.SetPosition( { x * ( properties.mTerrainSize.x * properties.mTerrainWidth ), 0.0f, y * ( properties.mTerrainSize.y * properties.mTerrainHeight ) } );
+				terrain.SetPosition( { x * ( properties.mTerrainSize.x * properties.mPatchCountX ), 0.0f, y * ( properties.mTerrainSize.y * properties.mPatchCountY ) } );
 			}
 	}
 

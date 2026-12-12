@@ -16,7 +16,7 @@ namespace TR
 {
 	struct TerrainProperties
 	{
-		unsigned int mTerrainWidth{ 100 }, mTerrainHeight{ 100 };
+		unsigned int mPatchCountX{ 10 }, mPatchCountY{ 10 };
 		unsigned int mNoiseWidth{ 100 }, mNoiseHeight{ 100 };
 
 		unsigned int mOctaves{ 8 };
@@ -54,7 +54,6 @@ namespace TR
 	private:
 		ComputeShader mTerrainPointGenerator{};
 		ShaderStorageBuffer mTerrainPointStorage{};
-		ShaderStorageBuffer mTerrainIndicesStorage{};
 
 		ComputeShader mNoiseGenerator{};
 		Texture mNoiseStorageTexture{};

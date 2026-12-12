@@ -9,4 +9,10 @@ namespace TR
 		glm::vec4 Position;
 		glm::vec4 Color;
 	};
+
+	struct PatchVertex
+	{
+		glm::vec4 Position;
+		glm::vec4 UV;
+	};
 }
