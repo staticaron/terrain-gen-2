@@ -5,7 +5,6 @@
 #include <glad/glad.h>
 
 #include <iostream>
-#include <signal.h>
 
 namespace TR
 {
@@ -18,8 +17,6 @@ namespace TR
 
 			ERROR( "---------------" );
 			ERROR( "Debug message ({}) : {}", id, message );
-
-			raise( SIGTRAP );
 
 			switch ( source )
 			{

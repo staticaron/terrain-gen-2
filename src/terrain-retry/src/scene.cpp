@@ -3,6 +3,7 @@
 #include "error.hpp"
 #include "logger.hpp"
 #include "managers/imgui-manager.hpp"
+#include <cstring>
 
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glad/glad.h>
@@ -11,6 +12,9 @@
 
 namespace TR
 {
+	constexpr float TransformUniformBufferSize = ( sizeof( glm::mat4 ) * 2 ) + sizeof( float ) * 4;
+	constexpr float LightingUniformBufferSize = 1.0f;
+
 	bool Scene::Init()
 	{
 		glfwSetErrorCallback( Error::LogGLFWErorr );
@@ -24,6 +28,11 @@ namespace TR
 		int count;
 		auto monitor = glfwGetMonitors( &count );
 		auto videoMode = glfwGetVideoMode( monitor[ 0 ] );
+
+		glfwWindowHint( GLFW_CLIENT_API, GLFW_OPENGL_API );
+		glfwWindowHint( GLFW_CONTEXT_VERSION_MAJOR, 4 );
+		glfwWindowHint( GLFW_CONTEXT_VERSION_MINOR, 6 );
+		glfwWindowHint( GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE );
 
 		mWindow = glfwCreateWindow( 800, 600, "Terrain Retry", nullptr, nullptr );
 		if ( mWindow == nullptr )
@@ -46,9 +55,19 @@ namespace TR
 		glDebugMessageCallback( Error::LogOpenGLError, nullptr );
 		glDebugMessageControl( GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE );
 
+		glEnable( GL_DEPTH_TEST );
+		glEnable( GL_CULL_FACE );
+		glCullFace( GL_BACK );
+
 		mCamera.Init();
 
 		mFrameBuffer.Init( 800, 600 );
+
+		mTransformUB.Init( nullptr, TransformUniformBufferSize );
+		mTransformUB.Bind( 0 );
+
+		mLightingUB.Init( nullptr, LightingUniformBufferSize );
+		mLightingUB.Bind( 1 );
 
 		mRenderer.Init();
 		mImGuiManager.Init( mWindow );
@@ -118,6 +137,12 @@ namespace TR
 		}
 		ImGui::End();
 
+		if ( ImGui::Begin( "Global Properties" ) )
+		{
+			if ( ImGui::DragFloat( "Terrain Height", &mTerrainHeightMultiplier ) ) UpdateTransformUniformBuffers();
+		}
+		ImGui::End();
+
 		mCamera.RenderImGui();
 		mTerrainSpawner.RenderImGui();
 
@@ -128,10 +153,16 @@ namespace TR
 	{
 		auto viewMtx = mCamera.GetViewMatrix();
 		auto projMtx = mCamera.GetProjMatrix();
-		glm::mat4 transformationMtx[] = { viewMtx, projMtx };
 
-		mTransformUB.Init( &transformationMtx, sizeof( glm::mat4 ) * 2 );
-		mTransformUB.Bind( 0 );
+		float uniformBufferSize = ( sizeof( glm::mat4 ) * 2 ) + sizeof( float ) * 4;
+		std::byte* data = ( std::byte* )alloca( uniformBufferSize );
+		std::memset( data, 0, sizeof( uniformBufferSize ) );
+
+		std::memcpy( data + 0, &viewMtx, sizeof( glm::mat4 ) );
+		std::memcpy( data + 64, &projMtx, sizeof( glm::mat4 ) );
+		std::memcpy( data + 128, &mTerrainHeightMultiplier, sizeof( float ) );
+
+		mTransformUB.PutData( data, uniformBufferSize );
 	}
 
 	void Scene::UpdateLightingUniformBuffers() {}

@@ -5,45 +5,45 @@ layout(quads, fractional_odd_spacing, ccw) in;
 layout(std140, binding = 0) uniform TransformMtx {
     mat4 uViewMtx;
     mat4 uProjMtx;
+    float uTerrainHeightMultiplier;
 };
 
 uniform mat4 uModelMtx;
 uniform sampler2D uNoiseMap;
 
-in vec2 UVout;
+in vec3 tcPos[];
+in vec2 tcUV[];
 
 out float vHeight;
 
+vec3 interp3(vec3 a, vec3 b, vec3 c, vec3 d, vec2 t)
+{
+    vec3 bottom = mix(a, b, t.x);
+    vec3 top = mix(d, c, t.x);
+    return mix(bottom, top, t.y);
+}
+
+vec2 interp2(vec2 a, vec2 b, vec2 c, vec2 d, vec2 t)
+{
+    vec2 bottom = mix(a, b, t.x);
+    vec2 top = mix(d, c, t.x);
+    return mix(bottom, top, t.y);
+}
+
+float heightAt(vec2 uv)
+{
+    return texture(uNoiseMap, uv).x;
+}
+
 void main()
 {
-    float u = gl_TessCoord.x;
-    float v = gl_TessCoord.y;
+    vec2 t = gl_TessCoord.xy;
 
-    vec2 t00 = UVout[0];
-    vec2 t01 = UVout[1];
-    vec2 t10 = UVout[2];
-    vec2 t11 = UVout[3];
+    vec3 pos = interp3(tcPos[0], tcPos[1], tcPos[2], tcPos[3], t);
+    vec2 uv = interp2(tcUV[0], tcUV[1], tcUV[2], tcUV[3], t);
 
-    vec2 t0 = (t01 - t00) * u + t00;
-    vec2 t1 = (t11 - t10) * u + t10;
-    vec2 texCoord = (t1 - t0) * v + t0;
+    vHeight = heightAt(uv);
+    pos.y = vHeight * uTerrainHeightMultiplier;
 
-    vHeight = texture(uNoiseMap, texCoord).y * 64 - 16.0;
-
-    vec4 p00 = gl_in[0].gl_Position;
-    vec4 p01 = gl_in[1].gl_Position;
-    vec4 p10 = gl_in[2].gl_Position;
-    vec4 p11 = gl_in[3].gl_Position;
-
-    vec4 uVec = p01 - p00;
-    vec4 vVec = p10 - p10;
-    vec4 normal = normalize(vec4(cross(vVec.xyz, uVec.xyz), 0));
-
-    vec4 p0 = (p01 - p00) * u + p00;
-    vec4 p1 = (p11 - p10) * v + p10;
-    vec4 p = (p1 - p0) * v + p0;
-
-    p += normal * vHeight;
-
-    gl_Position = uProjMtx * uViewMtx * uModelMtx * p;
+    gl_Position = uProjMtx * uViewMtx * uModelMtx * vec4(pos, 1.0);
 }

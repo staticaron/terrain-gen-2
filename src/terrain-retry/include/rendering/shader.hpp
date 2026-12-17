@@ -44,6 +44,13 @@ namespace TR
 	};
 
 	template <>
+	inline void Shader::SetUniform( const std::string& uniformName, unsigned int value )
+	{
+		auto location = GetUniformLocation( uniformName );
+		glProgramUniform1i( mRendererID, location, value );
+	}
+
+	template <>
 	inline void Shader::SetUniform( const std::string& uniformName, float value )
 	{
 		auto location = GetUniformLocation( uniformName );

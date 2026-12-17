@@ -108,7 +108,7 @@ namespace TR
 			char* msg = static_cast<char*>( alloca( sizeof( char ) * length ) );
 			glGetShaderInfoLog( shader, length, &length, msg );
 
-			ERROR( "Failed to compile shader @ {}\n : {}", filepath.c_str(), msg );
+			ASSERT( false, "Failed to compile shader @ {} \n:Reason : {}", filepath.c_str(), msg );
 			return -1;
 		}
 

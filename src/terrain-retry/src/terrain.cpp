@@ -44,6 +44,8 @@ namespace TR
 		ShaderLocations shaderLocations;
 		shaderLocations.VertexShader = RESOURCE_DIR "shaders/terrain.vert.glsl";
 		shaderLocations.FragmentShader = RESOURCE_DIR "shaders/terrain.frag.glsl";
+		shaderLocations.TesellationControlShader = RESOURCE_DIR "shaders/terrain.tcs.glsl";
+		shaderLocations.TesellationEvalutionShader = RESOURCE_DIR "shaders/terrain.tes.glsl";
 		mShader.Init( shaderLocations );
 		mShader.SetUniform<glm::mat4>( "uModel", glm::mat4{ 1.0f } );
 
@@ -74,6 +76,9 @@ namespace TR
 		glm::mat4 scaleMtx = glm::scale( glm::mat4{ 1.0f }, mTerrainScale );
 		glm::mat4 modelMtx = translationMtx * rotationMtx * scaleMtx;
 		mShader.SetUniform( "uModelMtx", modelMtx );
+
+		mNoiseStorageTexture.BindAsSampler( 0 );
+		mShader.SetUniform<unsigned int>( "uNoiseMap", 0 );
 
 		renderer.RenderPatches( mVertexArray, mTerrainProperties.mPatchCountX * mTerrainProperties.mPatchCountY * 4, mShader );
 	}

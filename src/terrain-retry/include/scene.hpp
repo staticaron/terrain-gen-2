@@ -50,6 +50,7 @@ namespace TR
 
 		UniformBuffer mTransformUB{};
 		UniformBuffer mLightingUB{};
+		float mTerrainHeightMultiplier{ 1.0f };
 
 		Renderer mRenderer{};
 		ImGuiManager mImGuiManager{};

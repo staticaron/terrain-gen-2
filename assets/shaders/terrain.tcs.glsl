@@ -2,13 +2,16 @@
 
 layout(vertices = 4) out;
 
-in vec2 UVin[];
-out vec2 UVout[];
+in vec3 vPos[];
+in vec2 vUV[];
+
+out vec3 tcPos[];
+out vec2 tcUV[];
 
 void main()
 {
-    gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;
-    UVout[gl_InvocationID] = UVin[gl_InvocationID];
+    tcPos[gl_InvocationID] = vPos[gl_InvocationID];
+    tcUV[gl_InvocationID] = vUV[gl_InvocationID];
 
     if (gl_InvocationID == 0)
     {
