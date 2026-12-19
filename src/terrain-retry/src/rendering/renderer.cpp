@@ -15,7 +15,7 @@ namespace TR
 		va.Bind();
 		shader.Bind();
 
-#define LINE 0
+#define LINE 1
 #if LINE
 		glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
 		glDrawElements( GL_TRIANGLES, count, GL_UNSIGNED_INT, nullptr );
@@ -31,6 +31,14 @@ namespace TR
 		shader.Bind();
 
 		glPatchParameteri( GL_PATCH_VERTICES, 4 );
+
+#define LINE 1
+#if LINE
+		glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
 		glDrawArrays( GL_PATCHES, 0, count );
+#else
+		glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
+		glDrawArrays( GL_PATCHES, 0, count );
+#endif
 	}
 }

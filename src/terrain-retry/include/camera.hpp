@@ -21,6 +21,8 @@ namespace TR
 
 		glm::mat4 GetMVPMatrix( const glm::mat4& modelMtx ) const;
 
+		const glm::vec3& GetPosition() const { return mPosition; }
+
 	private:
 	private:
 		glm::vec3 mPosition{ -30.0f, -50.0f, -100.0f };

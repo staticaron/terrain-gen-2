@@ -12,7 +12,8 @@
 
 namespace TR
 {
-	constexpr float TransformUniformBufferSize = ( sizeof( glm::mat4 ) * 2 ) + sizeof( float ) * 4;
+	constexpr float TransformUniformBufferSize = sizeof( glm::mat4 ) * 2 + sizeof( glm::vec4 );
+	constexpr float TerrainUniformBufferSize = sizeof( float ) * 2 * 4;
 	constexpr float LightingUniformBufferSize = 1.0f;
 
 	bool Scene::Init()
@@ -68,6 +69,9 @@ namespace TR
 
 		mLightingUB.Init( nullptr, LightingUniformBufferSize );
 		mLightingUB.Bind( 1 );
+
+		mTerrainUB.Init( nullptr, TerrainUniformBufferSize );
+		mTerrainUB.Bind( 2 );
 
 		mRenderer.Init();
 		mImGuiManager.Init( mWindow );
@@ -139,7 +143,8 @@ namespace TR
 
 		if ( ImGui::Begin( "Global Properties" ) )
 		{
-			if ( ImGui::DragFloat( "Terrain Height", &mTerrainHeightMultiplier ) ) UpdateTransformUniformBuffers();
+			if ( ImGui::DragFloat( "Terrain Height", &mTerrainHeightMultiplier ) ) UpdateTerrainUniformBuffers();
+			if ( ImGui::DragFloat( "Terrain Tessellation Level", &mTerrainTessellationLevel ) ) UpdateTerrainUniformBuffers();
 		}
 		ImGui::End();
 
@@ -154,16 +159,26 @@ namespace TR
 		auto viewMtx = mCamera.GetViewMatrix();
 		auto projMtx = mCamera.GetProjMatrix();
 
-		float uniformBufferSize = ( sizeof( glm::mat4 ) * 2 ) + sizeof( float ) * 4;
-		std::byte* data = ( std::byte* )alloca( uniformBufferSize );
-		std::memset( data, 0, sizeof( uniformBufferSize ) );
+		std::byte* data = ( std::byte* )alloca( TransformUniformBufferSize );
+		std::memset( data, 0, sizeof( TransformUniformBufferSize ) );
 
 		std::memcpy( data + 0, &viewMtx, sizeof( glm::mat4 ) );
 		std::memcpy( data + 64, &projMtx, sizeof( glm::mat4 ) );
-		std::memcpy( data + 128, &mTerrainHeightMultiplier, sizeof( float ) );
+		std::memcpy( data + 128, &mCamera.GetPosition(), sizeof( glm::vec4 ) );
 
-		mTransformUB.PutData( data, uniformBufferSize );
+		mTransformUB.PutData( data, TransformUniformBufferSize );
 	}
 
 	void Scene::UpdateLightingUniformBuffers() {}
+
+	void Scene::UpdateTerrainUniformBuffers()
+	{
+		std::byte* data = ( std::byte* )alloca( TerrainUniformBufferSize );
+		std::memset( data, 0, TerrainUniformBufferSize );
+
+		std::memcpy( data, &mTerrainHeightMultiplier, sizeof( float ) * 4 );
+		std::memcpy( data + 4, &mTerrainTessellationLevel, sizeof( float ) * 4 );
+
+		mTerrainUB.PutData( data, TerrainUniformBufferSize );
+	}
 }

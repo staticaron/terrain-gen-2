@@ -40,6 +40,7 @@ namespace TR
 
 		void UpdateTransformUniformBuffers();
 		void UpdateLightingUniformBuffers();
+		void UpdateTerrainUniformBuffers();
 
 	private:
 		GLFWwindow* mWindow;
@@ -49,8 +50,10 @@ namespace TR
 		FrameBuffer mFrameBuffer{};
 
 		UniformBuffer mTransformUB{};
+		UniformBuffer mTerrainUB{};
 		UniformBuffer mLightingUB{};
 		float mTerrainHeightMultiplier{ 1.0f };
+		float mTerrainTessellationLevel{ 1.0f };
 
 		Renderer mRenderer{};
 		ImGuiManager mImGuiManager{};

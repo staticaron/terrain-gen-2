@@ -42,10 +42,10 @@ namespace TR
 		mVertexArray.Init();
 
 		ShaderLocations shaderLocations;
-		shaderLocations.VertexShader = RESOURCE_DIR "shaders/terrain.vert.glsl";
-		shaderLocations.FragmentShader = RESOURCE_DIR "shaders/terrain.frag.glsl";
-		shaderLocations.TesellationControlShader = RESOURCE_DIR "shaders/terrain.tcs.glsl";
-		shaderLocations.TesellationEvalutionShader = RESOURCE_DIR "shaders/terrain.tes.glsl";
+		shaderLocations.VertexShader = RESOURCE_DIR "shaders/test-shaders/test.vert.glsl";
+		shaderLocations.FragmentShader = RESOURCE_DIR "shaders/test-shaders/test.frag.glsl";
+		shaderLocations.TesellationControlShader = RESOURCE_DIR "shaders/test-shaders/test.tcs.glsl";
+		shaderLocations.TesellationEvalutionShader = RESOURCE_DIR "shaders/test-shaders/test.tes.glsl";
 		mShader.Init( shaderLocations );
 		mShader.SetUniform<glm::mat4>( "uModel", glm::mat4{ 1.0f } );
 
