@@ -1,7 +1,10 @@
 #include "terrain.hpp"
 
-#include "lighting-properties.hpp"
+#include "noise-properties.hpp"
 #include "primitives/vertex.hpp"
+#include "rendering/renderer.hpp"
+#include "rendering/uniform-buffer.hpp"
+#include "terrain-properties.hpp"
 
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/ext/matrix_clip_space.hpp>
@@ -16,25 +19,19 @@ namespace TR
 {
 	static unsigned int TerrainCounter = 0;
 
-	void Terrain::Init( const TerrainProperties& properties )
+	void Terrain::Init( const TerrainProperties& terrainProperties, const NoiseProperties& noiseProperties )
 	{
-		mTerrainProperties = properties;
-
-		// Generate the Noise Texture
+		// Generate an empty noise texture and load the nosie generating shader
 		//
 		//
 		mNoiseGenerator.Init( RESOURCE_DIR "shaders/noise-gen.compute.glsl" );
-		mNoiseStorageTexture.Create( mTerrainProperties.mNoiseWidth + 1, mTerrainProperties.mNoiseHeight + 1, nullptr );
-
-		RefreshNoise();
+		mNoiseStorageTexture.Create( noiseProperties.mNoiseSize.x + 1, noiseProperties.mNoiseSize.y + 1, nullptr );
 
 		// Generate the terrain points based on the noise texture
 		//
 		//
 		mTerrainPointGenerator.Init( RESOURCE_DIR "shaders/terrain-patch.compute.glsl" );
-		mTerrainPointStorage.Init( nullptr, mTerrainProperties.mPatchCountX * mTerrainProperties.mPatchCountY * 4, sizeof( PatchVertex ) );
-
-		RefreshPoints();
+		mTerrainPointStorage.Init( nullptr, terrainProperties.PatchCount.x * terrainProperties.PatchCount.y * 4, sizeof( PatchVertex ) );
 
 		// Prepare the Vertex Arrays for Rendering
 		//
@@ -42,10 +39,10 @@ namespace TR
 		mVertexArray.Init();
 
 		ShaderLocations shaderLocations;
-		shaderLocations.VertexShader = RESOURCE_DIR "shaders/test-shaders/test.vert.glsl";
-		shaderLocations.FragmentShader = RESOURCE_DIR "shaders/test-shaders/test.frag.glsl";
-		shaderLocations.TesellationControlShader = RESOURCE_DIR "shaders/test-shaders/test.tcs.glsl";
-		shaderLocations.TesellationEvalutionShader = RESOURCE_DIR "shaders/test-shaders/test.tes.glsl";
+		shaderLocations.VertexShader = RESOURCE_DIR "shaders/terrain/terrain.vert.glsl";
+		shaderLocations.FragmentShader = RESOURCE_DIR "shaders/terrain/terrain.frag.glsl";
+		shaderLocations.TesellationControlShader = RESOURCE_DIR "shaders/terrain/terrain.tesc.glsl";
+		shaderLocations.TesellationEvalutionShader = RESOURCE_DIR "shaders/terrain/terrain.tese.glsl";
 		mShader.Init( shaderLocations );
 		mShader.SetUniform<glm::mat4>( "uModel", glm::mat4{ 1.0f } );
 
@@ -69,8 +66,10 @@ namespace TR
 
 	void Terrain::Update() {}
 
-	void Terrain::Render( const Renderer& renderer, const LightingProperties& lightingProperties )
+	void Terrain::Render( const Renderer& renderer, const UniformBuffer& terrainUB, TerrainProperties terrainProperties )
 	{
+		terrainUB.Bind( 2 );
+
 		glm::mat4 translationMtx = glm::translate( glm::mat4{ 1.0f }, mTerrainPosition );
 		glm::mat4 rotationMtx = glm::eulerAngleXYZ( mTerrainRotation.x, mTerrainRotation.y, mTerrainRotation.z );
 		glm::mat4 scaleMtx = glm::scale( glm::mat4{ 1.0f }, mTerrainScale );
@@ -80,81 +79,27 @@ namespace TR
 		mNoiseStorageTexture.BindAsSampler( 0 );
 		mShader.SetUniform<unsigned int>( "uNoiseMap", 0 );
 
-		renderer.RenderPatches( mVertexArray, mTerrainProperties.mPatchCountX * mTerrainProperties.mPatchCountY * 4, mShader );
+		renderer.RenderPatches( mVertexArray, terrainProperties.PatchCount.x * terrainProperties.PatchCount.y * 4, mShader );
 	}
 
-	void Terrain::RenderImGui()
-	{
-		unsigned int terrainIdentifier = TerrainCounter++ % 9;
+	void Terrain::RenderImGui() {}
 
-		ImGui::PushID( std::to_string( terrainIdentifier ).c_str() );
-		std::string terrainName = "Terrain - " + std::to_string( terrainIdentifier );
-
-		ImGui::Begin( terrainName.c_str() );
-
-		ImGui::SeparatorText( "Transform - " );
-		ImGui::DragFloat3( "Position", &mTerrainPosition[ 0 ] );
-		ImGui::DragFloat3( "Rotation", &mTerrainRotation[ 0 ] );
-		ImGui::DragFloat3( "Scale", &mTerrainScale[ 0 ] );
-
-		bool moved{ false }, changed{ false }, lighting{ false };
-		ImGui::SeparatorText( "Texture Properties" );
-		changed = ImGui::DragScalar( "Image Width", ImGuiDataType_U32, &mTerrainProperties.mNoiseWidth ) || changed;
-		changed = ImGui::DragScalar( "Image Height", ImGuiDataType_U32, &mTerrainProperties.mNoiseHeight ) || changed;
-
-		ImGui::SeparatorText( "Noise Properties" );
-		changed = ImGui::DragScalar( "Octaves", ImGuiDataType_U32, &mTerrainProperties.mOctaves ) || changed;
-		changed = ImGui::DragFloat( "Frequency", &mTerrainProperties.mFrequency ) || changed;
-		changed = ImGui::DragFloat( "Lacunarity", &mTerrainProperties.mLacunarity ) || changed;
-		changed = ImGui::DragFloat( "Gain", &mTerrainProperties.mGain ) || changed;
-		changed = ImGui::DragFloat( "Max Height", &mTerrainProperties.mMaxHeight ) || changed;
-		changed = ImGui::DragFloat( "Offset X", &mTerrainProperties.mXOffset ) || changed;
-		changed = ImGui::DragFloat( "Offset Y", &mTerrainProperties.mYOffset ) || changed;
-		changed = ImGui::DragFloat( "Zoom", &mTerrainProperties.mZoom ) || changed;
-
-		if ( changed )
-		{
-			UpdateTerrainProperties( mTerrainProperties );
-			RefreshNoise();
-			RefreshPoints();
-		}
-
-		ImGui::End();
-
-		ImGui::PopID();
-	}
-
-	void Terrain::RefreshNoise()
+	void Terrain::RefreshNoise( const UniformBuffer& noiseUB, glm::uvec2 noiseSize )
 	{
 		mNoiseStorageTexture.Destroy();
-		mNoiseStorageTexture.Create( mTerrainProperties.mNoiseWidth + 1, mTerrainProperties.mNoiseHeight + 1 );
-
+		mNoiseStorageTexture.Create( noiseSize.x + 1, noiseSize.y + 1 );
 		mNoiseStorageTexture.BindAsImage( 0 );
 
-		mNoiseGenerator.SetUniform<unsigned int>( "uGridW", mTerrainProperties.mNoiseWidth + 1 );
-		mNoiseGenerator.SetUniform<unsigned int>( "uGridH", mTerrainProperties.mNoiseHeight + 1 );
+		noiseUB.Bind( 0 );
 
-		mNoiseGenerator.SetUniform<unsigned int>( "uOctaves", mTerrainProperties.mOctaves );
-
-		mNoiseGenerator.SetUniform<float>( "uFrequency", mTerrainProperties.mFrequency );
-		mNoiseGenerator.SetUniform<float>( "uLacunarity", mTerrainProperties.mLacunarity );
-		mNoiseGenerator.SetUniform<float>( "uGain", mTerrainProperties.mGain );
-		mNoiseGenerator.SetUniform<float>( "uXOffset", mTerrainProperties.mXOffset );
-		mNoiseGenerator.SetUniform<float>( "uYOffset", mTerrainProperties.mYOffset );
-		mNoiseGenerator.SetUniform<float>( "uZoom", mTerrainProperties.mZoom );
-
-		mNoiseGenerator.Dispatch( mTerrainProperties.mNoiseWidth + 1, mTerrainProperties.mNoiseHeight + 1, 1 );
+		mNoiseGenerator.Dispatch( noiseSize.x + 1, noiseSize.y + 1, 1 );
 	}
 
-	void Terrain::RefreshPoints()
+	void Terrain::RefreshPoints( const UniformBuffer& terrainUB, glm::uvec2 patchCount )
 	{
 		mTerrainPointStorage.Bind( 0 );
+		terrainUB.Bind( 0 );
 
-		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridX", mTerrainProperties.mPatchCountX );
-		mTerrainPointGenerator.SetUniform<unsigned int>( "uGridY", mTerrainProperties.mPatchCountY );
-
-		mTerrainPointGenerator.SetUniform<glm::vec3>( "uTerrainSize", mTerrainProperties.mTerrainSize );
-
-		mTerrainPointGenerator.Dispatch( mTerrainProperties.mPatchCountX, mTerrainProperties.mPatchCountY, 1 );
+		mTerrainPointGenerator.Dispatch( patchCount.x, patchCount.y, 1 );
 	}
 }

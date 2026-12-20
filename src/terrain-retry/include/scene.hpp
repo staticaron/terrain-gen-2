@@ -3,6 +3,7 @@
 #include "camera.hpp"
 #include "managers/imgui-manager.hpp"
 #include "rendering/frame-buffer.hpp"
+#include "rendering/renderer.hpp"
 #include "rendering/uniform-buffer.hpp"
 #include "terrain-spawner.hpp"
 
@@ -38,9 +39,8 @@ namespace TR
 		void Render();
 		void RenderImGui();
 
-		void UpdateTransformUniformBuffers();
-		void UpdateLightingUniformBuffers();
-		void UpdateTerrainUniformBuffers();
+		void UpdateCameraUniformBuffer();
+		void UpdatePlayerPositionUniformBuffer();
 
 	private:
 		GLFWwindow* mWindow;
@@ -49,11 +49,16 @@ namespace TR
 
 		FrameBuffer mFrameBuffer{};
 
-		UniformBuffer mTransformUB{};
-		UniformBuffer mTerrainUB{};
-		UniformBuffer mLightingUB{};
+		UniformBuffer mCameraUB{};
+		UniformBuffer mPlayerUB{};
+
 		float mTerrainHeightMultiplier{ 1.0f };
-		float mTerrainTessellationLevel{ 1.0f };
+		float mMinTerrainTessellationLevel{ 1.0f };
+		float mMaxTerrainTessellationLevel{ 10.0f };
+		float mMinCameraDistance{ 10.0f };
+		float mMaxCameraDistance{ 100.0f };
+
+		glm::vec3 mPlayerPosition{ 0.0f };
 
 		Renderer mRenderer{};
 		ImGuiManager mImGuiManager{};

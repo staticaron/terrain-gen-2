@@ -3,22 +3,22 @@ layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 
 layout(rgba8, binding = 0) uniform writeonly image2D imgOutput;
 
-uniform uint uGridW;
-uniform uint uGridH;
+layout(std140, binding = 0) uniform NoiseProperties
+{
+    uvec2 gridSize;
 
-uniform uint uOctaves;
-uniform float uFrequency;
-uniform float uAmplitude;
+    uint octaves;
+    float frequency;
+    float lacunarity;
+    float gain;
 
-uniform float uLacunarity;
-uniform float uGain;
+    float maxHeight;
+    float zoom;
+
+    vec2 offsetXY;
+};
 
 uniform float uDisplacementAmount = 0.0f;
-
-uniform float uXOffset;
-uniform float uYOffset;
-
-uniform float uZoom = 0.5f;
 
 float rand(vec2 co) {
     return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453);
@@ -46,30 +46,30 @@ float perlin_noise(vec2 p) {
 
 float get_noise_at_point(ivec2 point)
 {
-    uint octaves = uOctaves;
-    float frequency = uFrequency;
+    uint octaves = octaves;
+    float frequency = frequency;
 
     float amplitude = 1.0;
 
-    float x = point.x * uZoom;
-    float z = point.y * uZoom;
+    float x = point.x * zoom;
+    float z = point.y * zoom;
 
     vec3 pos;
-    pos.x = (x / (uGridW - 1)) - 0.5;
-    pos.z = (z / (uGridH - 1)) - 0.5;
+    pos.x = (x / (gridSize.x - 1)) - 0.5;
+    pos.z = (z / (gridSize.y - 1)) - 0.5;
 
     float noise = 0.0;
     float maxValue = 0.0;
 
     while (octaves > 0)
     {
-        float currentNoise = perlin_noise(vec2((pos.x + uXOffset) * frequency, (pos.z + uYOffset) * frequency));
+        float currentNoise = perlin_noise(vec2((pos.x + offsetXY.x) * frequency, (pos.z + offsetXY.y) * frequency));
         noise += currentNoise * amplitude;
 
         maxValue += amplitude;
 
-        frequency *= uLacunarity;
-        amplitude *= uGain;
+        frequency *= lacunarity;
+        amplitude *= gain;
 
         octaves = octaves - 1;
     }
@@ -89,7 +89,7 @@ void main()
     uint x = gl_WorkGroupID.x;
     uint y = gl_WorkGroupID.y;
 
-    if (x >= uGridW + 1 || y >= uGridH + 1)
+    if (x >= gridSize.x + 1 || y >= gridSize.y + 1)
         return;
 
     float noise = get_noise_at_point(ivec2(x, y));

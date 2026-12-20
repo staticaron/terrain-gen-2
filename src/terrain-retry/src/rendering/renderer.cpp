@@ -5,6 +5,8 @@
 
 #include <glad/glad.h>
 
+#define LINE 0
+
 namespace TR
 {
 	void Renderer::Init() {}
@@ -15,7 +17,6 @@ namespace TR
 		va.Bind();
 		shader.Bind();
 
-#define LINE 1
 #if LINE
 		glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
 		glDrawElements( GL_TRIANGLES, count, GL_UNSIGNED_INT, nullptr );
@@ -32,7 +33,6 @@ namespace TR
 
 		glPatchParameteri( GL_PATCH_VERTICES, 4 );
 
-#define LINE 1
 #if LINE
 		glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
 		glDrawArrays( GL_PATCHES, 0, count );

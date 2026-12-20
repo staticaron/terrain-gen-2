@@ -13,7 +13,8 @@
 namespace TR
 {
 	constexpr float TransformUniformBufferSize = sizeof( glm::mat4 ) * 2 + sizeof( glm::vec4 );
-	constexpr float TerrainUniformBufferSize = sizeof( float ) * 2 * 4;
+	constexpr float TerrainUniformBufferSize = sizeof( float ) * 5;
+	constexpr float PlayerUniformBufferSize = sizeof( glm::vec4 );
 	constexpr float LightingUniformBufferSize = 1.0f;
 
 	bool Scene::Init()
@@ -64,14 +65,9 @@ namespace TR
 
 		mFrameBuffer.Init( 800, 600 );
 
-		mTransformUB.Init( nullptr, TransformUniformBufferSize );
-		mTransformUB.Bind( 0 );
-
-		mLightingUB.Init( nullptr, LightingUniformBufferSize );
-		mLightingUB.Bind( 1 );
-
-		mTerrainUB.Init( nullptr, TerrainUniformBufferSize );
-		mTerrainUB.Bind( 2 );
+		// Initialize the uniform buffers for data storage
+		mCameraUB.Init( nullptr, TransformUniformBufferSize );
+		mPlayerUB.Init( nullptr, PlayerUniformBufferSize );
 
 		mRenderer.Init();
 		mImGuiManager.Init( mWindow );
@@ -114,12 +110,13 @@ namespace TR
 
 	void Scene::Update()
 	{
-		UpdateTransformUniformBuffers();
-		UpdateLightingUniformBuffers();
+		UpdateCameraUniformBuffer();
 	}
 
 	void Scene::Render()
 	{
+		mCameraUB.Bind( 0 );
+		mPlayerUB.Bind( 1 );
 		mTerrainSpawner.Render( mRenderer );
 	}
 
@@ -136,15 +133,14 @@ namespace TR
 			if ( framebufferChanged )
 			{
 				glViewport( 0, 0, windowSize.x, windowSize.y );
-				UpdateTransformUniformBuffers();
+				UpdateCameraUniformBuffer();
 			}
 		}
 		ImGui::End();
 
-		if ( ImGui::Begin( "Global Properties" ) )
+		if ( ImGui::Begin( "Player Properties" ) )
 		{
-			if ( ImGui::DragFloat( "Terrain Height", &mTerrainHeightMultiplier ) ) UpdateTerrainUniformBuffers();
-			if ( ImGui::DragFloat( "Terrain Tessellation Level", &mTerrainTessellationLevel ) ) UpdateTerrainUniformBuffers();
+			if ( ImGui::DragFloat3( "Position", &mPlayerPosition[ 0 ] ) ) UpdatePlayerPositionUniformBuffer();
 		}
 		ImGui::End();
 
@@ -154,7 +150,10 @@ namespace TR
 		mImGuiManager.RenderFrame();
 	}
 
-	void Scene::UpdateTransformUniformBuffers()
+	// Update the Camera Data UB
+	//
+	//
+	void Scene::UpdateCameraUniformBuffer()
 	{
 		auto viewMtx = mCamera.GetViewMatrix();
 		auto projMtx = mCamera.GetProjMatrix();
@@ -166,19 +165,19 @@ namespace TR
 		std::memcpy( data + 64, &projMtx, sizeof( glm::mat4 ) );
 		std::memcpy( data + 128, &mCamera.GetPosition(), sizeof( glm::vec4 ) );
 
-		mTransformUB.PutData( data, TransformUniformBufferSize );
+		mCameraUB.PutData( data, TransformUniformBufferSize );
 	}
 
-	void Scene::UpdateLightingUniformBuffers() {}
-
-	void Scene::UpdateTerrainUniformBuffers()
+	// Update the Player Position UB
+	//
+	//
+	void Scene::UpdatePlayerPositionUniformBuffer()
 	{
-		std::byte* data = ( std::byte* )alloca( TerrainUniformBufferSize );
-		std::memset( data, 0, TerrainUniformBufferSize );
+		std::byte* data = ( std::byte* )alloca( PlayerUniformBufferSize );
+		std::memset( data, 0, PlayerUniformBufferSize );
 
-		std::memcpy( data, &mTerrainHeightMultiplier, sizeof( float ) * 4 );
-		std::memcpy( data + 4, &mTerrainTessellationLevel, sizeof( float ) * 4 );
+		std::memcpy( data, &mPlayerPosition[ 0 ], PlayerUniformBufferSize );
 
-		mTerrainUB.PutData( data, TerrainUniformBufferSize );
+		mPlayerUB.PutData( data, PlayerUniformBufferSize );
 	}
 }

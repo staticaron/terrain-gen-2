@@ -8,7 +8,8 @@ namespace TR
 {
 	void TerrainSpawner::Init()
 	{
-		PrepareUniformBuffers();
+		UpdateNoiseUniformBuffer();
+		UpdateTerrainUniformBuffer();
 
 		mTerrains.reserve( 9 );
 
@@ -18,27 +19,28 @@ namespace TR
 				mTerrains.push_back( {} );
 				Terrain& terrain = mTerrains.back();
 
-				TerrainProperties properties;
+				NoiseProperties noiseProperties;
+				TerrainProperties terrainProperties;
 
-				properties.mNoiseWidth = 10;
-				properties.mNoiseHeight = 10;
+				noiseProperties.mNoiseSize = { 1000, 1000 };
 
-				properties.mPatchCountX = 3;
-				properties.mPatchCountY = 3;
+				terrainProperties.PatchCount = { 3, 3 };
 
-				properties.mOctaves = 8;
-				properties.mFrequency = 1.0f;
-				properties.mLacunarity = 2.0f;
-				properties.mGain = 0.4f;
-				properties.mMaxHeight = 100.0f;
-				properties.mXOffset = x * 2;
-				properties.mYOffset = y * 2;
-				properties.mZoom = 2.0f;
+				noiseProperties.mOctaves = 8;
+				noiseProperties.mFrequency = 1.0f;
+				noiseProperties.mLacunarity = 2.0f;
+				noiseProperties.mGain = 0.4f;
+				noiseProperties.mMaxHeight = 100.0f;
+				noiseProperties.mOffset = { x * 2, y * 2 };
+				noiseProperties.mZoom = 2.0f;
 
-				properties.mTerrainSize = { 10.0f, 10.0f, 10.0f };
+				terrainProperties.Size = { 10.0f, 10.0f, 10.0f };
 
-				terrain.Init( properties );
-				terrain.SetPosition( { x * ( properties.mTerrainSize.x * properties.mPatchCountX ), 0.0f, y * ( properties.mTerrainSize.y * properties.mPatchCountY ) } );
+				terrain.Init( terrainProperties, noiseProperties );
+				terrain.SetPosition( { x * ( terrainProperties.Size.x * terrainProperties.PatchCount.x ), 0.0f, y * ( terrainProperties.Size.y * terrainProperties.PatchCount.y ) } );
+
+				terrain.RefreshNoise( mNoiseUB, mNoiseProperties.mNoiseSize );
+				terrain.RefreshPoints( mTerrainUB, mTerrainProperties.PatchCount );
 			}
 	}
 
@@ -50,8 +52,6 @@ namespace TR
 
 	void TerrainSpawner::Update()
 	{
-		PrepareUniformBuffers();
-
 		for ( auto& terrain : mTerrains )
 			terrain.Update();
 	}
@@ -59,29 +59,90 @@ namespace TR
 	void TerrainSpawner::Render( const Renderer& renderer )
 	{
 		for ( auto& terrain : mTerrains )
-			terrain.Render( renderer, mLightingProperties );
+			terrain.Render( renderer, mTerrainUB, mTerrainProperties );
 	}
 
 	void TerrainSpawner::RenderImGui()
 	{
-		ImGui::SeparatorText( "Lighting" );
-		ImGui::DragFloat3( "Direction", &mLightingProperties.Direction[ 0 ] );
-		ImGui::ColorEdit4( "Color", &mLightingProperties.Color[ 0 ] );
-		ImGui::DragFloat( "Intesity", &mLightingProperties.Intensity );
+		if ( ImGui::Begin( "Noise Properties" ) )
+		{
+			bool noiseChanged = false;
+
+			noiseChanged = ImGui::DragScalar( "Image Width", ImGuiDataType_U32, &mNoiseProperties.mNoiseSize.x ) || noiseChanged;
+			noiseChanged = ImGui::DragScalar( "Image Height", ImGuiDataType_U32, &mNoiseProperties.mNoiseSize.y ) || noiseChanged;
+
+			ImGui::Separator();
+
+			noiseChanged = ImGui::DragScalar( "Octaves", ImGuiDataType_U32, &mNoiseProperties.mOctaves ) || noiseChanged;
+			noiseChanged = ImGui::DragFloat( "Frequency", &mNoiseProperties.mFrequency ) || noiseChanged;
+			noiseChanged = ImGui::DragFloat( "Lacunarity", &mNoiseProperties.mLacunarity ) || noiseChanged;
+			noiseChanged = ImGui::DragFloat( "Gain", &mNoiseProperties.mGain ) || noiseChanged;
+			noiseChanged = ImGui::DragFloat( "Max Height", &mNoiseProperties.mMaxHeight ) || noiseChanged;
+			noiseChanged = ImGui::DragFloat2( "Offset", &mNoiseProperties.mOffset[ 0 ] ) || noiseChanged;
+			noiseChanged = ImGui::DragFloat( "Zoom", &mNoiseProperties.mZoom ) || noiseChanged;
+
+			if ( noiseChanged ) UpdateNoiseUniformBuffer();
+		}
+		ImGui::End();
+
+		if ( ImGui::Begin( "Terrain Properties" ) )
+		{
+			bool terrainChanged = false;
+
+			terrainChanged = ImGui::DragFloat( "Terrain Height", &mTerrainProperties.mTerrainHeightMultiplier ) || terrainChanged;
+
+			terrainChanged = ImGui::DragFloat( "Min Terrain Tessellation Level", &mTerrainProperties.mMinTerrainTessellationLevel ) | terrainChanged;
+			terrainChanged = ImGui::DragFloat( "Max Terrain Tessellation Level", &mTerrainProperties.mMaxTerrainTessellationLevel ) | terrainChanged;
+
+			terrainChanged = ImGui::DragFloat( "Min Camera Distance", &mTerrainProperties.mMinCameraDistance ) | terrainChanged;
+			terrainChanged = ImGui::DragFloat( "Max Camera Distance", &mTerrainProperties.mMaxCameraDistance ) | terrainChanged;
+
+			if ( terrainChanged ) UpdateTerrainUniformBuffer();
+		}
+		ImGui::End();
 
 		for ( auto& terrain : mTerrains )
 			terrain.RenderImGui();
 	}
 
-	void TerrainSpawner::PrepareUniformBuffers()
+	void TerrainSpawner::UpdateTerrainUniformBuffer()
 	{
-		// Lighting Uniform Buffer
-		float* lightingData = ( float* )alloca( sizeof( float ) * 9 );
-		std::memcpy( lightingData, glm::value_ptr( mLightingProperties.Color ), sizeof( glm::vec4 ) );
-		std::memcpy( lightingData + 4, glm::value_ptr( mLightingProperties.Direction ), sizeof( glm::vec3 ) );
-		std::memcpy( lightingData + 8, &mLightingProperties.Intensity, sizeof( float ) );
+		auto terrainBufferSize = sizeof( TerrainProperties );
 
-		mLightingUB.Init( lightingData, sizeof( float ) * 9 );
-		mLightingUB.Bind( 1 );
+		std::byte* terrainData = ( std::byte* )alloca( terrainBufferSize );
+		std::memset( terrainData, 0, terrainBufferSize );
+
+		std::memcpy( terrainData + 0, &mTerrainProperties.PatchCount[ 0 ], sizeof( glm::uvec2 ) );
+		std::memcpy( terrainData + 16, &mTerrainProperties.Size[ 0 ], sizeof( glm::vec3 ) );
+		std::memcpy( terrainData + 28, &mTerrainProperties.mTerrainHeightMultiplier, sizeof( float ) );
+		std::memcpy( terrainData + 32, &mTerrainProperties.mMinTerrainTessellationLevel, sizeof( float ) );
+		std::memcpy( terrainData + 36, &mTerrainProperties.mMaxTerrainTessellationLevel, sizeof( float ) );
+		std::memcpy( terrainData + 40, &mTerrainProperties.mMinCameraDistance, sizeof( float ) );
+		std::memcpy( terrainData + 44, &mTerrainProperties.mMaxCameraDistance, sizeof( float ) );
+
+		mTerrainUB.PutData( terrainData, sizeof( terrainBufferSize ) );
+	}
+
+	void TerrainSpawner::UpdateNoiseUniformBuffer()
+	{
+		auto noiseBufferSize = sizeof( NoiseProperties );
+
+		std::byte* noiseData = ( std::byte* )alloca( noiseBufferSize );
+		std::memset( noiseData, 0, noiseBufferSize );
+
+		std::memcpy( noiseData + 0, &mNoiseProperties.mNoiseSize[ 0 ], sizeof( glm::uvec2 ) );
+		std::memcpy( noiseData + 8, &mNoiseProperties.mOctaves, sizeof( float ) );
+		std::memcpy( noiseData + 12, &mNoiseProperties.mFrequency, sizeof( float ) );
+		std::memcpy( noiseData + 16, &mNoiseProperties.mLacunarity, sizeof( float ) );
+		std::memcpy( noiseData + 20, &mNoiseProperties.mGain, sizeof( float ) );
+		std::memcpy( noiseData + 24, &mNoiseProperties.mMaxHeight, sizeof( float ) );
+		std::memcpy( noiseData + 28, &mNoiseProperties.mZoom, sizeof( float ) );
+		std::memcpy( noiseData + 32, &mNoiseProperties.mOffset[ 0 ], sizeof( glm::vec2 ) );
+
+		mNoiseUB.PutData( noiseData, noiseBufferSize );
+		mNoiseUB.Bind( 0 );
+
+		for ( auto& terrain : mTerrains )
+			terrain.RefreshNoise( mNoiseUB, mNoiseProperties.mNoiseSize );
 	}
 }

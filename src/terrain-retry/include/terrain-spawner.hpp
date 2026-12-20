@@ -1,7 +1,8 @@
 #pragma once
 
-#include "lighting-properties.hpp"
+#include "noise-properties.hpp"
 #include "rendering/uniform-buffer.hpp"
+#include "terrain-properties.hpp"
 #include "terrain.hpp"
 
 namespace TR
@@ -17,7 +18,8 @@ namespace TR
 		void RenderImGui();
 
 	private:
-		void PrepareUniformBuffers();
+		void UpdateTerrainUniformBuffer();
+		void UpdateNoiseUniformBuffer();
 
 	private:
 		std::vector<Terrain> mTerrains{};
@@ -25,7 +27,11 @@ namespace TR
 		UniformBuffer mTransformUB{};
 		UniformBuffer mLightingUB{};
 
-		LightingProperties mLightingProperties{};
+		TerrainProperties mTerrainProperties{};
+		NoiseProperties mNoiseProperties{};
+
+		UniformBuffer mTerrainUB{};
+		UniformBuffer mNoiseUB{};
 
 		glm::vec3 mTerrainPosition{};
 		glm::vec3 mTerrainRotation{};

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "rendering/compute-shader.hpp"
-#include "rendering/renderer.hpp"
 #include "rendering/shader-storage-buffer.hpp"
 #include "rendering/shader.hpp"
 #include "rendering/texture.hpp"
@@ -10,44 +9,27 @@
 namespace TR
 {
 	struct LightingProperties;
+	struct NoiseProperties;
+	struct TerrainProperties;
+	class Renderer;
+	class UniformBuffer;
 }
 
 namespace TR
 {
-	struct TerrainProperties
-	{
-		unsigned int mPatchCountX{ 10 }, mPatchCountY{ 10 };
-		unsigned int mNoiseWidth{ 100 }, mNoiseHeight{ 100 };
-
-		unsigned int mOctaves{ 8 };
-		float mFrequency{ 1.0f };
-		float mLacunarity{ 2.0f };
-		float mGain{ 0.4f };
-
-		float mMaxHeight{ 100.0f };
-
-		float mXOffset{ 0.0f };
-		float mYOffset{ 0.0f };
-
-		float mZoom{ 2.0f };
-
-		glm::vec3 mTerrainSize{ 1.0f };
-	};
 
 	class Terrain
 	{
 	public:
-		void Init( const TerrainProperties& properties );
+		void Init( const TerrainProperties& terrainProperties, const NoiseProperties& noiseProperties );
 		void Destroy();
 
 		void Update();
-		void Render( const Renderer& renderer, const LightingProperties& lightingProperties );
+		void Render( const Renderer& renderer, const UniformBuffer& terrainUB, TerrainProperties terrainProperties );
 		void RenderImGui();
 
-		void UpdateTerrainProperties( const TerrainProperties& newTerrainProperties ) { mTerrainProperties = newTerrainProperties; }
-
-		void RefreshNoise();
-		void RefreshPoints();
+		void RefreshNoise( const UniformBuffer& noiseUB, glm::uvec2 noiseSize );
+		void RefreshPoints( const UniformBuffer& terrainUB, glm::uvec2 patchCount );
 
 		void SetPosition( const glm::vec3& position ) { mTerrainPosition = position; }
 
@@ -57,8 +39,6 @@ namespace TR
 
 		ComputeShader mNoiseGenerator{};
 		Texture mNoiseStorageTexture{};
-
-		TerrainProperties mTerrainProperties;
 
 		VertexArray mVertexArray{};
 		Shader mShader{};
