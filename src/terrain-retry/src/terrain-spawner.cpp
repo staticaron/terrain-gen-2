@@ -18,8 +18,8 @@ namespace TR
 
 		mTerrains.reserve( 9 );
 
-		for ( int y{ 0 }; y < 3; y++ )
-			for ( int x{ 0 }; x < 3; x++ )
+		for ( int y{ -1 }; y < 2; y++ )
+			for ( int x{ -1 }; x < 2; x++ )
 			{
 				mTerrains.push_back( {} );
 				Terrain& terrain = mTerrains.back();
@@ -133,6 +133,26 @@ namespace TR
 		}
 
 		ImGui::End();
+	}
+
+	void TerrainSpawner::SetPlayerGridIndex( const glm::ivec2& newPlayerIndex )
+	{
+		for ( int y{ -1 }; y < 2; y++ )
+			for ( int x{ -1 }; x < 2; x++ )
+			{
+				// -1 <= x <= +1 ==>
+				//					0 <= (x + 1) <= 2
+				auto index = 3 * ( y + 1 ) + ( x + 1 );
+				auto& terrain = mTerrains[ index ];
+
+				glm::ivec2 playerRelativeXY = { newPlayerIndex.x - x, newPlayerIndex.y - y };
+
+				terrain.SetIndex( { playerRelativeXY.x, playerRelativeXY.y } );
+				terrain.SetPosition( { playerRelativeXY.x * ( mTerrainProperties.Size.x * mTerrainProperties.PatchCount.x ), 0.0f, playerRelativeXY.y * ( mTerrainProperties.Size.y * mTerrainProperties.PatchCount.y ) } );
+
+				// Refresh noise according
+				terrain.RefreshNoise( mNoiseUB, mNoiseProperties );
+			}
 	}
 
 	// Update the terrain uniform buffer

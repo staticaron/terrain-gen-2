@@ -17,6 +17,11 @@ namespace TR
 		void Render( const Renderer& renderer );
 		void RenderImGui();
 
+		void SetPlayerGridIndex( const glm::ivec2& newPlayerIndex );
+
+		const TerrainProperties& GetTerrainProperties() const { return mTerrainProperties; }
+		const NoiseProperties& GetNoiseProperties() const { return mNoiseProperties; }
+
 	private:
 		void UpdateTerrainUniformBuffer();
 		void UpdateNoiseUniformBuffer();

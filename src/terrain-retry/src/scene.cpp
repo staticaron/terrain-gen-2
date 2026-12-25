@@ -111,6 +111,15 @@ namespace TR
 	void Scene::Update()
 	{
 		UpdateCameraUniformBuffer();
+
+		const auto& terrainProperties = mTerrainSpawner.GetTerrainProperties();
+
+		glm::ivec2 playerGridIndex = { mPlayerPosition.x / ( terrainProperties.Size.x * terrainProperties.PatchCount.x ), mPlayerPosition.z / ( terrainProperties.Size.y * terrainProperties.PatchCount.y ) };
+		if ( playerGridIndex != mPlayerGridIndex )
+		{
+			mPlayerGridIndex = playerGridIndex;
+			mTerrainSpawner.SetPlayerGridIndex( mPlayerGridIndex );
+		}
 	}
 
 	void Scene::Render()
