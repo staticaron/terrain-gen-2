@@ -17,7 +17,7 @@ layout(std140, binding = 1) uniform PlayerUniformBuffer
 
 layout(std140, binding = 2) uniform TerrainUniformBuffer
 {
-    uvec2 patchCount;
+    vec2 patchCount;
     vec3 size;
 
     float terrainHeightMult;

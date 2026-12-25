@@ -1,5 +1,6 @@
 #include "terrain.hpp"
 
+#include "logger.hpp"
 #include "noise-properties.hpp"
 #include "primitives/vertex.hpp"
 #include "rendering/renderer.hpp"
@@ -19,13 +20,15 @@ namespace TR
 {
 	static unsigned int TerrainCounter = 0;
 
-	void Terrain::Init( const TerrainProperties& terrainProperties, const NoiseProperties& noiseProperties )
+	void Terrain::Init( const TerrainProperties& terrainProperties, const NoiseProperties& noiseProperties, const glm::ivec2& indexInGrid )
 	{
+		mIndexInGrid = indexInGrid;
+
 		// Generate an empty noise texture and load the nosie generating shader
 		//
 		//
 		mNoiseGenerator.Init( RESOURCE_DIR "shaders/noise-gen.compute.glsl" );
-		mNoiseStorageTexture.Create( noiseProperties.mNoiseSize.x + 1, noiseProperties.mNoiseSize.y + 1, nullptr );
+		mNoiseStorageTexture.Create( noiseProperties.mNoiseSize.x + 2, noiseProperties.mNoiseSize.y + 2, nullptr, GL_NEAREST );
 
 		// Generate the terrain points based on the noise texture
 		//
@@ -77,22 +80,28 @@ namespace TR
 		mShader.SetUniform( "uModelMtx", modelMtx );
 
 		mNoiseStorageTexture.BindAsSampler( 0 );
-		mShader.SetUniform<unsigned int>( "uNoiseMap", 0 );
+		mShader.SetUniform<unsigned int>( "uNoiseTex", 0 );
 
 		renderer.RenderPatches( mVertexArray, terrainProperties.PatchCount.x * terrainProperties.PatchCount.y * 4, mShader );
 	}
 
 	void Terrain::RenderImGui() {}
 
-	void Terrain::RefreshNoise( const UniformBuffer& noiseUB, glm::uvec2 noiseSize )
+	void Terrain::RefreshNoise( const UniformBuffer& noiseUB, const NoiseProperties& noiseProperties, const glm::vec2& noiseOffset )
 	{
 		mNoiseStorageTexture.Destroy();
-		mNoiseStorageTexture.Create( noiseSize.x + 1, noiseSize.y + 1 );
+		mNoiseStorageTexture.Create( noiseProperties.mNoiseSize.x + 2, noiseProperties.mNoiseSize.y + 2, nullptr, GL_NEAREST );
 		mNoiseStorageTexture.BindAsImage( 0 );
 
-		noiseUB.Bind( 0 );
+		glm::vec2 noiseOffsetNew = { ( noiseProperties.mNoiseSize.x + 2 ) * 2 - 2, ( noiseProperties.mNoiseSize.y + 2 ) * 2 - 2 };
+		noiseOffsetNew.x *= mIndexInGrid.x;
+		noiseOffsetNew.y *= mIndexInGrid.y;
 
-		mNoiseGenerator.Dispatch( noiseSize.x + 1, noiseSize.y + 1, 1 );
+		noiseUB.Bind( 0 );
+		mNoiseGenerator.SetUniform<glm::vec2>( "uOffsetXY", noiseOffsetNew );
+		mNoiseGenerator.Dispatch( noiseProperties.mNoiseSize.x + 2, noiseProperties.mNoiseSize.y + 2, 1 );
+
+		INFO( "Generating New Noise Texture based on the offset : {}, {}", noiseOffset.x, noiseOffset.y );
 	}
 
 	void Terrain::RefreshPoints( const UniformBuffer& terrainUB, glm::uvec2 patchCount )

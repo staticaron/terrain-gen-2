@@ -14,11 +14,11 @@ layout(std140, binding = 0) uniform NoiseProperties
 
     float maxHeight;
     float zoom;
-
-    vec2 offsetXY;
 };
 
 uniform float uDisplacementAmount = 0.0f;
+
+uniform vec2 uOffsetXY;
 
 float rand(vec2 co) {
     return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453);
@@ -55,8 +55,12 @@ float get_noise_at_point(ivec2 point)
     float z = point.y * zoom;
 
     vec3 pos;
-    pos.x = (x / (gridSize.x - 1)) - 0.5;
-    pos.z = (z / (gridSize.y - 1)) - 0.5;
+    pos.x = (x / (gridSize.x + 1)) - 0.5;
+    pos.z = (z / (gridSize.y + 1)) - 0.5;
+
+    vec2 offsetXY;
+    offsetXY.x = uOffsetXY.x / float(gridSize.x + 1);
+    offsetXY.y = uOffsetXY.y / float(gridSize.y + 1);
 
     float noise = 0.0;
     float maxValue = 0.0;
@@ -89,7 +93,7 @@ void main()
     uint x = gl_WorkGroupID.x;
     uint y = gl_WorkGroupID.y;
 
-    if (x >= gridSize.x + 1 || y >= gridSize.y + 1)
+    if (x >= gridSize.x + 2 || y >= gridSize.y + 2)
         return;
 
     float noise = get_noise_at_point(ivec2(x, y));

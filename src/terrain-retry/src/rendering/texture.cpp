@@ -1,5 +1,7 @@
 #include "rendering/texture.hpp"
 
+#include "logger.hpp"
+
 #include <stb_image/stb_image.h>
 
 namespace TR
@@ -31,6 +33,12 @@ namespace TR
 		glTextureParameteri( mRendererID, GL_TEXTURE_MIN_FILTER, filterType );
 		glTextureParameteri( mRendererID, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE );
 		glTextureParameteri( mRendererID, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE );
+
+		GLint minFilter = 0, magFilter = 0;
+		glGetTextureParameteriv( mRendererID, GL_TEXTURE_MIN_FILTER, &minFilter );
+		glGetTextureParameteriv( mRendererID, GL_TEXTURE_MAG_FILTER, &magFilter );
+
+		INFO( "Min Filter : {}, Max Filter : {}", minFilter, magFilter );
 	}
 
 	void Texture::Destroy()
@@ -40,6 +48,7 @@ namespace TR
 
 	void Texture::BindAsSampler( unsigned int index )
 	{
+		glBindSampler( index, 0 );
 		glBindTextureUnit( index, mRendererID );
 	}
 

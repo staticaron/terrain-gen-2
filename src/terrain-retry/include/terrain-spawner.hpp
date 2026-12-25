@@ -36,5 +36,7 @@ namespace TR
 		glm::vec3 mTerrainPosition{};
 		glm::vec3 mTerrainRotation{};
 		glm::vec3 mTerrainScale{ 1.0f };
+
+		std::vector<glm::vec2> mTerrainOffsets;
 	};
 }

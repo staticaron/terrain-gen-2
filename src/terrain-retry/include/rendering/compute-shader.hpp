@@ -49,6 +49,13 @@ namespace TR
 	}
 
 	template <>
+	inline void ComputeShader::SetUniform( const std::string& uniformName, glm::vec2 value )
+	{
+		auto location = GetUniformLocation( uniformName );
+		glProgramUniform2f( mRendererID, location, value.x, value.y );
+	}
+
+	template <>
 	inline void ComputeShader::SetUniform( const std::string& uniformName, glm::vec3 value )
 	{
 		auto location = GetUniformLocation( uniformName );
