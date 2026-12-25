@@ -6,7 +6,7 @@ namespace TR
 {
 	struct NoiseProperties
 	{
-		glm::uvec2 mNoiseSize{ 10, 10 }; // offset: 0, alignment: 8, padding: 0
+		glm::uvec2 mNoiseSize{ 100, 100 }; // offset: 0, alignment: 8, padding: 0
 
 		unsigned int mOctaves{ 8 }; // offset:  8, alignment: 4, padding: 0
 		float mFrequency{ 1.0f };   // offset: 12, alignment: 4, padding: 0

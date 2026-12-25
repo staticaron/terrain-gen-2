@@ -27,7 +27,7 @@ namespace TR
 				NoiseProperties noiseProperties;
 				TerrainProperties terrainProperties;
 
-				noiseProperties.mNoiseSize = { 1000, 1000 };
+				noiseProperties.mNoiseSize = { 100, 100 };
 
 				terrainProperties.PatchCount = { 3, 3 };
 
