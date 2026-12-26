@@ -9,6 +9,7 @@
 #include <glad/glad.h>
 #include <glm/gtx/euler_angles.hpp>
 #include <imgui.h>
+#include <ImGuizmo.h>
 
 namespace TR
 {
@@ -143,6 +144,33 @@ namespace TR
 			{
 				glViewport( 0, 0, windowSize.x, windowSize.y );
 				UpdateCameraUniformBuffer();
+			}
+
+			ImGuizmo::Enable( true );
+			ImGuizmo::SetOrthographic( false );
+			ImGuizmo::SetDrawlist( ImGui::GetWindowDrawList() );
+
+			float windowWidth = ImGui::GetWindowWidth();
+			float windowHeight = ImGui::GetWindowHeight();
+
+			ImGuiIO& io = ImGui::GetIO();
+			ImGuizmo::SetRect( ImGui::GetWindowPos().x, ImGui::GetWindowPos().y, windowWidth, windowHeight );
+
+			// Create a model matrix from the player transform data
+			glm::mat4 modelMtx = glm::mat4( 1.0f );
+			ImGuizmo::RecomposeMatrixFromComponents( glm::value_ptr( mPlayerPosition ), glm::value_ptr( mPlayerRotation ), glm::value_ptr( mPlayerScale ), glm::value_ptr( modelMtx ) );
+
+			glm::mat4 modelMtxPrev = modelMtx;
+
+			auto viewMtx = mCamera.GetViewMatrix();
+			auto projMtx = mCamera.GetProjMatrix();
+
+			ImGuizmo::Manipulate( glm::value_ptr( viewMtx ), glm::value_ptr( projMtx ), ImGuizmo::TRANSLATE, ImGuizmo::WORLD, glm::value_ptr( modelMtx ) );
+
+			if ( modelMtx != modelMtxPrev )
+			{
+				ImGuizmo::DecomposeMatrixToComponents( glm::value_ptr( modelMtx ), glm::value_ptr( mPlayerPosition ), glm::value_ptr( mPlayerRotation ), glm::value_ptr( mPlayerScale ) );
+				UpdatePlayerPositionUniformBuffer();
 			}
 		}
 		ImGui::End();

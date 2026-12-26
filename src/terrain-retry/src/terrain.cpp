@@ -53,6 +53,14 @@ namespace TR
 
 		mVertexArray.EnableAttrib( GL_FLOAT, 4, 0, 0, 0 );
 		mVertexArray.EnableAttrib( GL_FLOAT, 4, 1, 0, offsetof( PatchVertex, UV ) );
+
+		ShaderLocations wiremeshShaderLocations;
+		wiremeshShaderLocations.VertexShader = RESOURCE_DIR "shaders/terrain/terrain.vert.glsl";
+		wiremeshShaderLocations.FragmentShader = RESOURCE_DIR "shaders/terrain/wiremesh.frag.glsl";
+		wiremeshShaderLocations.TesellationControlShader = RESOURCE_DIR "shaders/terrain/terrain.tesc.glsl";
+		wiremeshShaderLocations.TesellationEvalutionShader = RESOURCE_DIR "shaders/terrain/terrain.tese.glsl";
+		mWiremeshShader.Init( wiremeshShaderLocations );
+		mWiremeshShader.SetUniform<glm::mat4>( "uModel", glm::mat4{ 1.0f } );
 	}
 
 	void Terrain::Destroy()
@@ -65,6 +73,7 @@ namespace TR
 
 		mVertexArray.Destroy();
 		mShader.Destroy();
+		mWiremeshShader.Destroy();
 	}
 
 	void Terrain::Update() {}
@@ -78,11 +87,17 @@ namespace TR
 		glm::mat4 scaleMtx = glm::scale( glm::mat4{ 1.0f }, mTerrainScale );
 		glm::mat4 modelMtx = translationMtx * rotationMtx * scaleMtx;
 		mShader.SetUniform( "uModelMtx", modelMtx );
+		mWiremeshShader.SetUniform( "uModelMtx", modelMtx );
 
 		mNoiseStorageTexture.BindAsSampler( 0 );
 		mShader.SetUniform<unsigned int>( "uNoiseTex", 0 );
+		mWiremeshShader.SetUniform<unsigned int>( "uNoiseTex", 0 );
 
-		renderer.RenderPatches( mVertexArray, terrainProperties.PatchCount.x * terrainProperties.PatchCount.y * 4, mShader );
+		renderer.RenderPatches( mVertexArray, terrainProperties.PatchCount.x * terrainProperties.PatchCount.y * 4, mShader, GL_FILL );
+
+		glDisable( GL_DEPTH_TEST );
+		renderer.RenderPatches( mVertexArray, terrainProperties.PatchCount.x * terrainProperties.PatchCount.y * 4, mWiremeshShader, GL_LINE );
+		glEnable( GL_DEPTH_TEST );
 	}
 
 	void Terrain::RenderImGui() {}
@@ -100,8 +115,6 @@ namespace TR
 		noiseUB.Bind( 0 );
 		mNoiseGenerator.SetUniform<glm::vec2>( "uOffsetXY", noiseOffsetNew );
 		mNoiseGenerator.Dispatch( noiseProperties.mNoiseSize.x + 2, noiseProperties.mNoiseSize.y + 2, 1 );
-
-		INFO( "Generating New Noise Texture based on the offset : {}, {}", noiseOffset.x, noiseOffset.y );
 	}
 
 	void Terrain::RefreshPoints( const UniformBuffer& terrainUB, glm::uvec2 patchCount )

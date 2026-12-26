@@ -37,8 +37,6 @@ namespace TR
 		GLint minFilter = 0, magFilter = 0;
 		glGetTextureParameteriv( mRendererID, GL_TEXTURE_MIN_FILTER, &minFilter );
 		glGetTextureParameteriv( mRendererID, GL_TEXTURE_MAG_FILTER, &magFilter );
-
-		INFO( "Min Filter : {}, Max Filter : {}", minFilter, magFilter );
 	}
 
 	void Texture::Destroy()

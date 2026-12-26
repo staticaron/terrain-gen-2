@@ -1,5 +1,7 @@
 #pragma once
 
+#include <glad/glad.h>
+
 namespace TR
 {
 	class VertexArray;
@@ -15,8 +17,8 @@ namespace TR
 		void Init();
 		void Destroy();
 
-		void Render( const VertexArray& va, unsigned int count, const Shader& shader ) const;
-		void RenderPatches( const VertexArray& va, unsigned int count, const Shader& shader ) const;
+		void Render( const VertexArray& va, unsigned int count, const Shader& shader, unsigned int polyMode = GL_FILL ) const;
+		void RenderPatches( const VertexArray& va, unsigned int count, const Shader& shader, unsigned int polyMode = GL_FILL ) const;
 
 	private:
 	private:

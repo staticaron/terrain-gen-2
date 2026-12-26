@@ -66,7 +66,5 @@ namespace TR
 	{
 		Destroy();
 		Init( width, height );
-
-		INFO( "Resizing Frame Buffer X: {}, Y: {}", width, height );
 	}
 }

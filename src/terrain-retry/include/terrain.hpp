@@ -42,6 +42,7 @@ namespace TR
 
 		VertexArray mVertexArray{};
 		Shader mShader{};
+		Shader mWiremeshShader{};
 
 		glm::vec3 mTerrainPosition{ 0.0f };
 		glm::vec3 mTerrainRotation{ 0.0f };

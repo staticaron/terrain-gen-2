@@ -16,12 +16,14 @@ file(GLOB_RECURSE SOURCES
 	"${CMAKE_CURRENT_SOURCE_DIR}/src/${PROJECT_NAME}/*.cpp"
 )
 
-add_subdirectory("third-party/imgui")
-add_subdirectory("third-party/glfw")
+add_subdirectory("third-party/glm")
 add_subdirectory("third-party/glad")
+add_subdirectory("third-party/glfw")
+add_subdirectory("third-party/imgui")
+add_subdirectory("third-party/imguizmo-cmake")
 add_subdirectory("third-party/spdlog")
 add_subdirectory("third-party/stb_image")
-add_subdirectory("third-party/glm")
+
 
 add_executable("${PROJECT_NAME}" "${SOURCES}")
 
@@ -30,12 +32,13 @@ target_include_directories("${PROJECT_NAME}" PRIVATE
 )
 
 target_link_libraries("${PROJECT_NAME}"
+	glm
 	glad
 	glfw
 	imgui
+	imguizmo
 	spdlog
 	stb_image
-	glm
 )
 
 target_compile_definitions("${PROJECT_NAME}" PUBLIC

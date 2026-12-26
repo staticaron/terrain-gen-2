@@ -59,6 +59,9 @@ namespace TR
 		float mMaxCameraDistance{ 100.0f };
 
 		glm::vec3 mPlayerPosition{ 0.0f };
+		glm::vec3 mPlayerRotation{ 0.0f };
+		glm::vec3 mPlayerScale{ 1.0f };
+
 		glm::ivec2 mPlayerGridIndex{ 0, 0 };
 
 		Renderer mRenderer{};

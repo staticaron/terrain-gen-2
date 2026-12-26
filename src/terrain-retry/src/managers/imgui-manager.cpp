@@ -3,6 +3,7 @@
 #include <backends/imgui_impl_glfw.h>
 #include <backends/imgui_impl_opengl3.h>
 #include <imgui.h>
+#include <ImGuizmo.h>
 
 namespace TR
 {
@@ -38,6 +39,10 @@ namespace TR
 		ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
+		ImGuizmo::BeginFrame();
+
+		ImGuiIO& io = ImGui::GetIO();
+		ImGuizmo::SetRect( 0, 0, io.DisplaySize.x, io.DisplaySize.y );
 
 		ImGuiDockNodeFlags mainDockFlags = ImGuiDockNodeFlags_PassthruCentralNode;
 		ImGui::DockSpaceOverViewport( ImGui::GetID( "Dockspace" ), ImGui::GetMainViewport(), mainDockFlags );
