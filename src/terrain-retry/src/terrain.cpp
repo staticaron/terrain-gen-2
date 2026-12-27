@@ -95,9 +95,11 @@ namespace TR
 
 		renderer.RenderPatches( mVertexArray, terrainProperties.PatchCount.x * terrainProperties.PatchCount.y * 4, mShader, GL_FILL );
 
-		glDisable( GL_DEPTH_TEST );
+		glEnable( GL_POLYGON_OFFSET_LINE );
+		glPolygonOffset( -1.0f, -1.0f );
+		glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
+
 		renderer.RenderPatches( mVertexArray, terrainProperties.PatchCount.x * terrainProperties.PatchCount.y * 4, mWiremeshShader, GL_LINE );
-		glEnable( GL_DEPTH_TEST );
 	}
 
 	void Terrain::RenderImGui() {}

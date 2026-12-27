@@ -53,6 +53,15 @@ namespace TR
 			return false;
 		}
 
+		auto version = glfwGetVersionString();
+		INFO( "OpenGL Version : {}", version );
+
+		auto renderer = ( char* )glGetString( GL_RENDERER );
+		INFO( "Renderer : {}", renderer );
+
+		glDebugMessageCallback( Error::LogOpenGLError, nullptr );
+		glDebugMessageControl( GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE );
+
 		glEnable( GL_DEBUG_OUTPUT );
 		glEnable( GL_DEBUG_OUTPUT_SYNCHRONOUS );
 		glDebugMessageCallback( Error::LogOpenGLError, nullptr );
